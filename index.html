@@ -689,7 +689,30 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
 #navigation .journey-destination:before{bottom:20px;}
 #navigation .route-cards button{min-width:0;white-space:normal;}
 #navigation #calculateButton{flex-shrink:0;}
-</style><style>#jMini{position:absolute;top:8px;right:8px;z-index:900;background:var(--panel);color:var(--accent);border:1px solid var(--border);border-radius:24px;padding:10px 15px;box-shadow:0 3px 12px #0004}#journeyDialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:20px;width:min(420px,calc(100% - 32px));box-sizing:border-box;max-height:85dvh;overflow:auto;padding:20px}#journeyDialog::backdrop{background:#0005}#journeyDialog [hidden]{display:none!important}.jrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.jstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.jstats div{padding:10px;border:1px solid var(--border);border-radius:10px}.jstats strong{display:block;font-size:19px}.jstats small,#jDates,#jStatus{color:var(--muted)}#journeyDialog button{min-height:44px;white-space:normal}#jHistory{display:grid;gap:6px}#jTime{font-size:30px;font-variant-numeric:tabular-nums}#jStart,#jFinish{background:var(--accent);color:var(--accentText);flex:1}</style></head>
+</style><style>#jMini{position:absolute;top:8px;right:8px;z-index:900;background:var(--panel);color:var(--accent);border:1px solid var(--border);border-radius:24px;padding:10px 15px;box-shadow:0 3px 12px #0004}#journeyDialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:20px;width:min(420px,calc(100% - 32px));box-sizing:border-box;max-height:85dvh;overflow:auto;padding:20px}#journeyDialog::backdrop{background:#0005}#journeyDialog [hidden]{display:none!important}.jrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.jstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.jstats div{padding:10px;border:1px solid var(--border);border-radius:10px}.jstats strong{display:block;font-size:19px}.jstats small,#jDates,#jStatus{color:var(--muted)}#journeyDialog button{min-height:44px;white-space:normal}#jHistory{display:grid;gap:6px}#jTime{font-size:30px;font-variant-numeric:tabular-nums}#jStart,#jFinish{background:var(--accent);color:var(--accentText);flex:1}</style><style>
+#jMini{top:54px;right:12px;z-index:760}
+#navigation.open:not(.picking){height:auto;max-height:calc(100% - 24px);width:min(var(--planner-width,480px),calc(100% - 70px));}
+#navigation.open:not(.picking) .planner-body{flex:0 1 auto;gap:8px;padding:8px 14px 14px;}
+#navigation .journey-origin{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-items:start;}
+#navigation .journey-origin h3,#navigation #originSummary{grid-column:1/-1;}
+#navigation #customOrigin{min-width:0;margin:0;}
+#navigation #mapOrigin{align-items:center;margin:0;}
+#navigation #mapOrigin button{height:40px;}
+#navigation #originSummary{margin:0;}
+#navigation #originSummary[data-state=pending] #originSummaryDetail{display:none;}
+#navigation #originSummary[data-state=selected]{display:none;}
+#navigation #stopPanel{margin:0 0 6px;}
+#navigation .route-cards button{min-height:54px;}
+#navigation .route-preferences{padding-top:6px;}
+#navigation .field{margin-bottom:3px;}
+#navigation.picking:after{display:none;}
+#navigation.picking .planner-body{display:none!important;}
+#pickCancelRow{display:none;padding:8px 12px;align-items:center;gap:10px;font-size:13px;}
+#navigation.picking #pickCancelRow{display:flex;}
+#pickCancelRow span{flex:1;}
+#pickCancelRow button{padding:9px 14px;}
+@media(max-width:800px){#navigation.open:not(.picking){inset:auto 6px 6px!important;max-height:85%!important;height:auto!important;width:auto!important;}#navigation .journey-origin{grid-template-columns:minmax(0,1fr) auto;}#navigation #mapOrigin button{width:32px;min-width:32px;}#jMini{top:54px;}}
+</style></head>
 
 <body>
 <dialog id="welcomeDialog" aria-labelledby="welcomeTitle"><svg class="welcome-art" viewBox="0 0 280 200" aria-hidden="true"><g fill="#14294b" stroke="#34486a" stroke-width="1"><path d="M22 48L48 25L91 30L113 48L95 65L74 72L67 96L47 82L36 62Z"/><path d="M78 99L105 111L116 135L95 177L83 147Z"/><path d="M134 45L160 25L184 40L217 28L259 49L242 80L214 86L194 68L173 83L146 69Z"/><path d="M143 82L177 83L186 111L161 153L145 128L130 102Z"/><path d="M220 130L247 119L266 143L250 160L221 151Z"/></g><circle cx="140" cy="100" r="87" stroke="#34486a" stroke-dasharray="3 7" fill="none"/><path class="welcome-route" d="M48 62Q105 1 159 56T239 142" stroke="#ffca00" stroke-width="2" stroke-dasharray="5 5" fill="none"/><g class="welcome-dot" fill="#ffca00" stroke="#071632" stroke-width="2"><circle cx="48" cy="62" r="6"/><circle cx="159" cy="56" r="6"/><circle cx="239" cy="142" r="6"/></g></svg><h1 id="welcomeTitle">NAV 360</h1><h2>Your world. Your journey.</h2><p>Discover new destinations, explore scenic roads and create unforgettable road trips.</p><button class="welcome-primary" id="welcomeSignup">Create an account</button><button id="welcomeLogin">Sign in</button><button class="welcome-guest" id="welcomeGuest">Continue as guest →</button><p>Trips are stored on this device for now. Accounts are optional.</p></dialog>
@@ -779,7 +802,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
  <div id="mapContainer">
   <div id="map"></div><button id="jMini" type="button">◷ Journey</button>
 
-  <div id="navigation"><button id="plannerToggle" onclick="togglePlanner()" aria-expanded="false">⌕ &nbsp; Plan a route <span id="plannerArrow">⌄</span></button><div class="planner-body">
+  <div id="navigation"><button id="plannerToggle" onclick="togglePlanner()" aria-expanded="false">⌕ &nbsp; Plan a route <span id="plannerArrow">⌄</span></button><div id="pickCancelRow"><span id="pickInstruction">Choose a point on the map</span><button type="button" onclick="cancelMapPick()">Cancel</button></div><div class="planner-body">
 
    <section class="nav-step journey-origin">
     <h3>Starting point</h3>
@@ -2222,7 +2245,7 @@ function clearOrigin(){
  $("originInput").value="";$("originResults").replaceChildren();$("originType").value="custom";
  clearRoute();updateOriginFields();$("originInput").focus();
 }
-function beginOriginMap(){ $("originType").value="map";updateOriginFields();pickOrigin(); }
+function beginOriginMap(){pickOrigin();}
 function chooseGPSOrigin(){ $("originType").value="gps";updateOriginFields();if(gpsWatch===null)startGPS(); }
 async function searchOrigins(){
  const query=$("originInput").value.trim(), box=$("originResults"), generation=++originSearchGeneration;
@@ -2236,7 +2259,14 @@ async function searchOrigins(){
  results.forEach(r=>{const b=makeButton(r.display_name,()=>{selectedSearchOrigin={lat:Number(r.lat),lng:Number(r.lon),name:r.display_name};$("originInput").value=r.display_name;box.replaceChildren();$("originType").value="custom";updateOriginFields();map.setView([selectedSearchOrigin.lat,selectedSearchOrigin.lng],13);},"full");b.style.cssText="text-align:left;margin-top:5px;white-space:normal";box.append(b);});
  }catch(e){if(generation===originSearchGeneration)box.textContent="Search unavailable. Try coordinates or choose on map.";}
 }
+function cancelMapPick(){
+ pickingOrigin=false;pickingDestination=false;pickingStop=false;
+ $("navigation").classList.remove("picking");delete $("navigation").dataset.pick;
+ map.getContainer().style.cursor="";clearTimeout(statusTimer);$("mapStatus").style.display="none";
+ refreshOriginSummary();
+}
 function pickOrigin(){
+ $("pickInstruction").textContent="Choose starting point on map";
  pickingStop=false;
  pickingDestination=false;$("navigation").dataset.pick="departure";
  pickingOrigin=true;
@@ -2270,7 +2300,7 @@ function clearDestination(){
  const opt=$("routeDestination").querySelector('option[value="custom-map"]');if(opt)opt.remove();
  clearRoute();refreshDestinationChoice();
 }
-function pickDestination(){pickingStop=false;pickingOrigin=false;pickingDestination=true;$("navigation").dataset.pick="destination";$("navigation").classList.add("picking");map.closePopup();map.getContainer().style.cursor="crosshair";showStatus("Click a destination marker or anywhere on the map.",true);}
+function pickDestination(){$("pickInstruction").textContent="Choose destination on map";pickingStop=false;pickingOrigin=false;pickingDestination=true;$("navigation").dataset.pick="destination";$("navigation").classList.add("picking");map.closePopup();map.getContainer().style.cursor="crosshair";showStatus("Click a destination marker or anywhere on the map.",true);}
 function selectMapDestination(p){pickingDestination=false;$("navigation").classList.remove("picking");map.getContainer().style.cursor="";if(destinationMarker)destinationMarker.remove();if(p.id){$("routeDestination").value=p.id;}else{customDestination={lat:p.lat,lng:p.lng,name:p.name||"Selected map destination",id:"custom-map"};let opt=$("routeDestination").querySelector('option[value="custom-map"]');if(!opt){opt=element("option",customDestination.name);opt.value="custom-map";$("routeDestination").append(opt);}opt.textContent=customDestination.name;$("routeDestination").value="custom-map";destinationMarker=L.circleMarker([p.lat,p.lng],{radius:10,color:"white",weight:3,fillColor:"#ef4444",fillOpacity:1,interactive:false}).addTo(map);}refreshDestinationChoice();setTimeout(()=>map.closePopup(),0);showStatus("Destination selected: "+(p.name||"Map location"));}
 function clickedPoi(latlng){
  const gl=currentLayer?.getMaplibreMap?.();
@@ -2503,6 +2533,7 @@ function chooseCandidates(origin,destination,mode,direct){
 
 const manualStops=[];
 function pickStop(){
+ $("pickInstruction").textContent="Choose intermediate stop on map";
  if(manualStops.length>=20){showStatus("Maximum 20 intermediate stops.");return;}
  pickingOrigin=false;pickingDestination=false;pickingStop=true;
  $("navigation").dataset.pick="stop";$("navigation").classList.add("picking");
@@ -3047,8 +3078,8 @@ resizeHandle.title="Drag to resize route planner";
 resizeHandle.setAttribute("aria-hidden","true");
 resizeHandle.innerHTML='<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 16L16 5M10 16L16 10M15 16L16 15"/></svg>';
 plannerPanel.appendChild(resizeHandle);
-const savedPlannerSize=loadData("nav360PlannerSizeV1021",{});
-function applyPlannerSize(w,h){plannerPanel.style.setProperty("--planner-width",w+"px");plannerPanel.style.setProperty("--planner-height",h+"px");}
+const savedPlannerSize=loadData("nav360PlannerSizeV1031",{});
+function applyPlannerSize(w,h){plannerPanel.style.setProperty("--planner-width",w+"px");}
 if(Number.isFinite(savedPlannerSize.w)&&Number.isFinite(savedPlannerSize.h))applyPlannerSize(savedPlannerSize.w,savedPlannerSize.h);
 resizeHandle.addEventListener("pointerdown",e=>{
  if(e.button!==0)return;
@@ -3056,7 +3087,7 @@ resizeHandle.addEventListener("pointerdown",e=>{
  const rect=plannerPanel.getBoundingClientRect(),x=e.clientX,y=e.clientY;
  plannerPanel.classList.add("resizing");
  const move=ev=>{const bounds=$("mapContainer").getBoundingClientRect();const maxW=Math.max(100,bounds.right-rect.left-12),maxH=Math.max(100,bounds.bottom-rect.top-12);applyPlannerSize(Math.min(maxW,Math.max(340,rect.width+ev.clientX-x)),Math.min(maxH,Math.max(180,rect.height+ev.clientY-y)));};
- const end=()=>{plannerPanel.classList.remove("resizing");resizeHandle.removeEventListener("pointermove",move);resizeHandle.removeEventListener("pointerup",end);resizeHandle.removeEventListener("pointercancel",end);saveData("nav360PlannerSizeV1021",{w:plannerPanel.offsetWidth,h:plannerPanel.offsetHeight});};
+ const end=()=>{plannerPanel.classList.remove("resizing");resizeHandle.removeEventListener("pointermove",move);resizeHandle.removeEventListener("pointerup",end);resizeHandle.removeEventListener("pointercancel",end);saveData("nav360PlannerSizeV1031",{w:plannerPanel.offsetWidth,h:plannerPanel.offsetHeight});};
  resizeHandle.addEventListener("pointermove",move);resizeHandle.addEventListener("pointerup",end);resizeHandle.addEventListener("pointercancel",end);
 });
 
