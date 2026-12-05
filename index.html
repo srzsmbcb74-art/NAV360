@@ -572,6 +572,13 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
  #sheetGrip{flex-basis:24px}
  body.full-map #mapContainer{height:var(--nav-screen-height,100dvh)!important}
 }
+
+/* Installed iOS: use the screen-sized app shell, not Safari's visual viewport. */
+@media(max-width:950px) and (pointer:coarse),(max-width:800px){
+ html.ios-installed body{position:absolute!important;inset:0!important;width:100%!important;height:var(--installed-height,100lvh)!important;max-height:none!important;grid-template-rows:auto auto minmax(0,1fr) auto;}
+ html.ios-installed body>.mobile-nav{position:relative;align-self:stretch;padding-bottom:calc(4px + env(safe-area-inset-bottom));}
+ html.ios-installed body.full-map #mapContainer{position:absolute!important;inset:0!important;height:var(--installed-height,100lvh)!important;}
+}
 </style>
 </head>
 
@@ -2930,9 +2937,10 @@ function endSheet(e){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=nu
 grip.addEventListener('pointerup',endSheet);grip.addEventListener('pointercancel',endSheet);grip.addEventListener('keydown',e=>{if(['Enter',' ','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();setSheetMode(e.key==='ArrowDown'?Math.max(0,sheetMode-1):e.key==='ArrowUp'?Math.min(2,sheetMode+1):(sheetMode+1)%3);}});
 window.addEventListener('resize',()=>{if(mobileMedia.matches)setSheetMode(sheetMode);else{sheet.classList.remove('sheet-collapsed');sheet.style.removeProperty('--sheet-height');sheet.style.removeProperty('--sheet-max');}});
 if(mobileMedia.matches)setSheetMode(1);
+const iosInstalled=()=> (navigator.standalone===true || matchMedia('(display-mode: standalone)').matches) && (/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 let viewportFrame=0;
-function syncMobileViewport(){cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(()=>{if(!mobileMedia.matches){document.documentElement.style.removeProperty('--nav-screen-height');return;}const vv=window.visualViewport;const h=Math.round(vv&&Math.abs(vv.scale-1)<0.02?vv.height:window.innerHeight);if(h>0){document.documentElement.style.setProperty('--nav-screen-height',h+'px');setSheetMode(sheetMode);scheduleMapResize();}});}
-window.addEventListener('resize',syncMobileViewport);window.visualViewport?.addEventListener('resize',syncMobileViewport);window.addEventListener('pageshow',syncMobileViewport);syncMobileViewport();
+function syncMobileViewport(){cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(()=>{if(!mobileMedia.matches){document.documentElement.style.removeProperty('--nav-screen-height');return;}const root=document.documentElement;const installed=iosInstalled();root.classList.toggle('ios-installed',installed);if(installed){const landscape=matchMedia('(orientation: landscape)').matches;const screenHeight=landscape?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);const height=Math.max(screenHeight,window.innerHeight,root.clientHeight);root.style.setProperty('--installed-height',height+'px');root.style.setProperty('--nav-screen-height',height+'px');setSheetMode(sheetMode);scheduleMapResize();return;}root.style.removeProperty('--installed-height');const vv=window.visualViewport;const h=Math.round(vv&&Math.abs(vv.scale-1)<0.02?vv.height:window.innerHeight);if(h>0){document.documentElement.style.setProperty('--nav-screen-height',h+'px');setSheetMode(sheetMode);scheduleMapResize();}});}
+window.addEventListener('resize',syncMobileViewport);window.visualViewport?.addEventListener('resize',syncMobileViewport);window.addEventListener('pageshow',syncMobileViewport);window.addEventListener('orientationchange',()=>{syncMobileViewport();setTimeout(syncMobileViewport,350);});document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMobileViewport();});syncMobileViewport();
 
 
 
