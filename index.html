@@ -595,6 +595,14 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
 .remove-saved-place{flex:none;width:30px;height:30px;padding:0;font-size:21px;line-height:1;color:var(--text);background:transparent;border:1px solid var(--border);border-radius:7px}.remove-saved-place:hover{color:#ef4444;border-color:#ef4444}
 
 #welcomeDialog[open]{display:flex;flex-direction:column;justify-content:center;min-height:min(720px,100%);height:auto;max-height:100%;}#welcomeDialog .welcome-art{flex-shrink:1;min-height:100px;}#welcomeDialog button{flex-shrink:0;}@media(max-height:650px){#welcomeDialog[open]{justify-content:flex-start;}}
+
+@media (max-width:950px) and (pointer:coarse), (max-width:800px){
+.leaflet-popup-content{width: min(250px,calc(100vw - 90px))!important;max-width:calc(100vw - 90px)!important;margin:12px 20px 12px 12px;max-height:var(--mobile-popup-height,230px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:12px;overflow-wrap:anywhere;}
+.leaflet-popup-content h3{font-size:15px;margin:0 0 5px}.leaflet-popup-content p{margin:5px 0}.leaflet-popup-content button{font-size:12px;padding:6px;min-height:32px}.leaflet-popup-content img{max-width:100%;max-height:95px;object-fit:contain}.leaflet-popup-content textarea{max-width:100%;font-size:16px}.leaflet-popup-content select{max-width:100%}.leaflet-popup-close-button{z-index:2;}
+}
+
+.destination.popup-selected{outline:2px solid var(--accent);outline-offset:-2px;}
+.mobile-nav button svg{display:block;max-height:24px;}
 </style>
 <style>
 #accountDialog{color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:16px;width:min(420px,calc(100% - 32px));max-height:80dvh;overflow:auto;padding:20px}#accountDialog::backdrop{background:#0009}#accountDialog h2{margin:0}#accountDialog form{display:grid;gap:12px}#accountDialog label{display:grid;gap:5px}#accountDialog input{width:100%;font-size:16px;box-sizing:border-box}#accountDialog button{min-height:42px}#accountDialog .account-primary{background:var(--accent);color:var(--accentText,#071632);font-weight:700}#accountMessage{white-space:pre-wrap;overflow-wrap:anywhere}#accountEmailDisplay{overflow-wrap:anywhere}#accountDialog [hidden]{display:none!important}@media(max-width:950px) and (pointer:coarse),(max-width:800px){#desktopAccount{display:none}}
@@ -608,7 +616,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
 }
 </style><style>
 #welcomeDialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(760px,100%);max-width:100%;max-height:100%;overflow:auto;background:#071632;color:#fff;border:0;border-radius:20px;padding:clamp(20px,4vw,36px);text-align:center;font-family:inherit}#welcomeDialog::backdrop{background:#071632}#welcomeDialog .welcome-art{width:min(100%,480px);max-height:36vh;margin:auto;display:block}#welcomeDialog h1{color:#ffca00;font-size:28px;margin:12px 0}#welcomeDialog h2{font-size:21px;margin:8px 0}#welcomeDialog p{color:#a7b9d5;font-size:14px;line-height:1.5}#welcomeDialog button{display:block;width:100%;min-height:48px;margin:12px 0;border-radius:12px;border:1px solid #34486a;background:transparent;color:#fff;font-size:16px}#welcomeDialog .welcome-primary{background:#ffca00;color:#071632;font-weight:700;border:0}#welcomeDialog .welcome-guest{border:0;color:#a7b9d5}#welcomeDialog .welcome-route{animation:welcomeDash 12s linear infinite}#welcomeDialog .welcome-dot{animation:welcomePulse 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes welcomeDash{to{stroke-dashoffset:-100}}@keyframes welcomePulse{50%{opacity:.65;transform:scale(.85)}}@media(prefers-reduced-motion:reduce){#welcomeDialog *{animation:none!important}}@media(max-width:800px){#welcomeDialog{border-radius:0;padding-top:max(28px,calc(env(safe-area-inset-top) + 18px));padding-bottom:max(20px,env(safe-area-inset-bottom));}}#accountNameEdit{display:grid;gap:8px;margin:12px 0}#accountNameEdit input{min-height:40px}
-</style><style>.profile-row{display:flex;align-items:center;gap:14px;margin:16px 0}.profile-row img,.profile-row #profileInitial{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0}.profile-row #profileInitial{background:#34486a;color:white;text-align:center;line-height:64px;font-size:26px}.profile-row p{margin:4px 0;overflow-wrap:anywhere}.profile-actions{display:grid;gap:8px}.profile-row [hidden]{display:none!important}</style></head>
+</style><style>.profile-row{display:flex;align-items:center;gap:14px;margin:16px 0}.profile-row img,.profile-row #profileInitial{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0}.profile-row #profileInitial{background:#34486a;color:white;text-align:center;line-height:64px;font-size:26px}.profile-row p{margin:4px 0;overflow-wrap:anywhere}.profile-actions{display:grid;gap:8px}.profile-row [hidden]{display:none!important}</style><style>#accountDialog{box-sizing:border-box;width:min(460px,calc(100% - 24px));max-height:85dvh;border-radius:22px}#accountDialog .traveller-hero{position:relative;text-align:center;padding:12px 12px 18px;display:grid;justify-items:center;gap:8px;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--base)}.traveller-hero svg{width:100%;height:60px;color:var(--accent);opacity:.8}.traveller-avatar{width:88px;height:88px;border:2px solid var(--accent);border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--panel)}.traveller-avatar img{width:100%;height:100%;object-fit:cover}.traveller-avatar span{font-size:36px;color:var(--accent)}#profileName{font-size:24px;overflow-wrap:anywhere;max-width:100%}#accountEmailDisplay{margin:0;font-size:13px;color:var(--muted)}.traveller-hero small,.traveller-stats small,.traveller-cloud small{color:var(--muted);font-size:12px}.traveller-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.traveller-stats div{display:grid;text-align:center;gap:5px;border:1px solid var(--border);border-radius:12px;padding:12px 4px}.traveller-stats strong{font-size:23px;color:var(--accent)}.traveller-menu{display:grid;gap:6px}.traveller-menu button{display:flex;justify-content:space-between;text-align:left;padding:12px}.traveller-cloud{display:grid;gap:4px;padding:12px;border-bottom:1px solid var(--border)}.traveller-menu .traveller-signout{color:#ef7777}#profileEditor{padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px}#profileEditor .profile-actions{display:grid;gap:8px;margin-bottom:12px}</style></head>
 
 <body>
 <dialog id="welcomeDialog" aria-labelledby="welcomeTitle"><svg class="welcome-art" viewBox="0 0 280 200" aria-hidden="true"><g fill="#14294b" stroke="#34486a" stroke-width="1"><path d="M22 48L48 25L91 30L113 48L95 65L74 72L67 96L47 82L36 62Z"/><path d="M78 99L105 111L116 135L95 177L83 147Z"/><path d="M134 45L160 25L184 40L217 28L259 49L242 80L214 86L194 68L173 83L146 69Z"/><path d="M143 82L177 83L186 111L161 153L145 128L130 102Z"/><path d="M220 130L247 119L266 143L250 160L221 151Z"/></g><circle cx="140" cy="100" r="87" stroke="#34486a" stroke-dasharray="3 7" fill="none"/><path class="welcome-route" d="M48 62Q105 1 159 56T239 142" stroke="#ffca00" stroke-width="2" stroke-dasharray="5 5" fill="none"/><g class="welcome-dot" fill="#ffca00" stroke="#071632" stroke-width="2"><circle cx="48" cy="62" r="6"/><circle cx="159" cy="56" r="6"/><circle cx="239" cy="142" r="6"/></g></svg><h1 id="welcomeTitle">NAV 360</h1><h2>Your world. Your journey.</h2><p>Discover new destinations, explore scenic roads and create unforgettable road trips.</p><button class="welcome-primary" id="welcomeSignup">Create an account</button><button id="welcomeLogin">Sign in</button><button class="welcome-guest" id="welcomeGuest">Continue as guest →</button><p>Trips are stored on this device for now. Accounts are optional.</p></dialog>
@@ -788,7 +796,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
  </div>
 </div>
 
-<nav class="mobile-nav" aria-label="Mobile navigation"><button onclick="mobileView('map')">▧<span>Map</span></button><button onclick="mobileView('places')">◎<span>Places</span></button><button onclick="mobileView('routes')">↝<span>Routes</span></button><button onclick="openTrips()">▤<span>Trips</span></button><button onclick="openSettings()">⚙<span>Settings</span></button></nav>
+<nav class="mobile-nav" aria-label="Mobile navigation"><button onclick="mobileView('map')">▧<span>Map</span></button><button onclick="mobileView('places')">◎<span>Places</span></button><button onclick="mobileView('routes')"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><path d="M7 6h9a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h9m-3-3 3 3-3 3"/></svg><span>Routes</span></button><button onclick="openTrips()">▤<span>Trips</span></button><button onclick="openSettings()">⚙<span>Settings</span></button></nav>
 <!-- SETTINGS -->
 
 <div id="settingsOverlay" class="overlay"
@@ -1710,8 +1718,8 @@ function createDestinationMarker(p){
   })
  });
 
- marker.on("click",()=>{if(pickingStop)selectMapStop(p);else if(pickingDestination)selectMapDestination(p);else if(pickingOrigin)selectMapOrigin(p);else if(!document.body.classList.contains("full-map"))showMapPlaceInSidebar(p);});
- marker.bindPopup(()=>createPopup(p),{maxWidth:310});
+ marker.on("click",()=>{if(pickingStop)selectMapStop(p);else if(pickingDestination)selectMapDestination(p);else if(pickingOrigin)selectMapOrigin(p);else if(!mobileMedia.matches&&!document.body.classList.contains("full-map"))showMapPlaceInSidebar(p);});
+ marker.bindPopup(()=>createPopup(p),{maxWidth:310,autoPan:true,autoPanPadding:[16,16]});
  markers.set(p.id,marker);
 }
 places.forEach(createDestinationMarker);
@@ -1749,7 +1757,7 @@ function placeGallery(p){
   function show(){const photo=photos[index];img.src=photo.info.thumburl;credit.href=photo.info.descriptionurl;status.textContent=(index+1)+" / "+photos.length+" · Wikimedia Commons";}
   controls.append(makeButton("‹",()=>{index=(index+photos.length-1)%photos.length;show();}),status,makeButton("›",()=>{index=(index+1)%photos.length;show();}));box.prepend(img,controls,credit);show();
   img.onerror=()=>{img.removeAttribute("src");img.alt="Photo unavailable";};
-  requestAnimationFrame(()=>map._popup?.update());
+  requestAnimationFrame(()=>{if(box.closest(".leaflet-popup-content"))fitPopupPhoto();map._popup?.update();});
  });return box;
 }
 
@@ -1773,6 +1781,8 @@ function createPopup(p){
   ()=>planTo(p.id),
   "primary full"
  ));
+
+ if(mobileMedia.matches)box.appendChild(makeButton("View in Trip Management",()=>openPopupInPlaces(p,true),"full"));
 
  const query=encodeURIComponent(p.name+", "+getState(p)+", USA");
 
@@ -1956,6 +1966,7 @@ function render(){
   );
 
   if(p.id>136){const remove=element('button','×','remove-saved-place');remove.type='button';remove.title='Remove '+p.name;remove.setAttribute('aria-label',remove.title);remove.onclick=e=>{e.stopPropagation();removeSavedPlace(p);};row.append(remove);}
+  row.dataset.placeId=String(p.id);
   row.onclick=()=>focusPlace(p);
   $("list").appendChild(row);
  });
@@ -2202,12 +2213,13 @@ function clickedPoi(latlng){
  }catch(e){return null;}
 }
 function showPoiPopup(p, syncSidebar=true){
- if(syncSidebar&&!document.body.classList.contains("full-map"))showMapPlaceInSidebar(p);
+ if(syncSidebar&&!mobileMedia.matches&&!document.body.classList.contains("full-map"))showMapPlaceInSidebar(p);
  const box=element("div");box.append(element("strong",p.name),element("p",p.category.replace(/_/g," ")),placeGallery(p));
  for(const [label,action] of [["Drive here",()=>{clearRoute();selectMapDestination(p);setPlanner(true);if(gpsPosition||selectedSearchOrigin||customMapOrigin||$("originType").value==="destination")showStatus("Destination selected. Calculate route when ready.");}],["Add as stop",()=>{addStop(p);setPlanner(true);$("stopPanel").open=true;}],["Set as starting point",()=>{clearRoute();selectMapOrigin(p);setPlanner(true);}]]){
  const b=makeButton(label,()=>{map.closePopup();action();},"full");b.style.marginTop="6px";box.append(b);
  }
- L.popup().setLatLng([p.lat,p.lng]).setContent(box).openOn(map);
+ if(mobileMedia.matches)box.append(makeButton("View in Trip Management",()=>openPopupInPlaces(p,false),"full"));
+ L.popup({maxWidth:310,autoPan:true,autoPanPadding:[16,16]}).setLatLng([p.lat,p.lng]).setContent(box).openOn(map);
 }
 
 // Supplement vector tiles with named local businesses from OpenStreetMap.
@@ -2887,7 +2899,7 @@ function exportTrip(){
 let worldSearchGeneration=0;
 function clearDestinationSearch(){worldSearchGeneration++;$("search").value="";$("worldResults").hidden=true;$("worldResults").replaceChildren();map.closePopup();render();$("search").focus();}
 function showMapPlaceInSidebar(p){
- if(!p.name)return;
+ if(mobileMedia.matches||!p.name)return;
  ++worldSearchGeneration;
  if($("sidebar").parentElement.classList.contains("drawer-closed"))expandMap();
  switchTab("destinations");
@@ -2978,6 +2990,16 @@ new ResizeObserver(positionRouteChoices).observe($("navigation"));
 new ResizeObserver(positionRouteChoices).observe($("mapContainer"));
 map.on("zoomend",()=>{if(routeResult&&routeOptions.length)drawRoute(false);});
 
+function openPopupInPlaces(p,saved){
+ map.closePopup();
+ if(document.body.classList.contains('full-map'))toggleFullMap(false);
+ if(plannerOpen)setPlanner(false);
+ if($('sidebar').parentElement.classList.contains('drawer-closed'))expandMap();
+ setSheetMode(1);switchTab('destinations');++worldSearchGeneration;
+ $('search').value='';$('worldResults').hidden=true;$('worldResults').replaceChildren();setFilter('all');
+ if(saved){requestAnimationFrame(()=>{const row=[...$('list').children].find(r=>r.dataset.placeId===String(p.id));if(row){row.scrollIntoView({block:'nearest'});row.classList.add('popup-selected');setTimeout(()=>row.classList.remove('popup-selected'),1800);}});}
+ else{$('search').value=p.name;render();const box=$('worldResults');box.hidden=false;renderWorldResults([{name:p.name,display_name:p.region||p.category||'Selected map location',lat:p.lat,lon:p.lng,type:p.category||'Map location',address:{}}],box);}
+}
 function mobileView(view){
  if(document.body.classList.contains('full-map'))toggleFullMap(false);
  const closed=()=>$('sidebar').parentElement.classList.contains('drawer-closed');
@@ -2997,6 +3019,38 @@ function endSheet(e){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=nu
 grip.addEventListener('pointerup',endSheet);grip.addEventListener('pointercancel',endSheet);grip.addEventListener('keydown',e=>{if(['Enter',' ','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();setSheetMode(e.key==='ArrowDown'?Math.max(0,sheetMode-1):e.key==='ArrowUp'?Math.min(2,sheetMode+1):(sheetMode+1)%3);}});
 window.addEventListener('resize',()=>{if(mobileMedia.matches){if(!drag)setSheetMode(sheetMode);}else{sheet.classList.remove('sheet-collapsed');sheet.style.removeProperty('--sheet-height');sheet.style.removeProperty('--sheet-max');}});
 if(mobileMedia.matches)setSheetMode(1);
+
+function fitPopupPhoto(popup=map._popup){
+ if(!mobileMedia.matches||!popup)return;
+ const content=popup.getElement()?.querySelector('.leaflet-popup-content');
+ const gallery=content?.querySelector('.place-gallery');
+ const img=gallery?.querySelector('img');
+ if(!img)return;
+ const root=gallery.parentElement;
+ const actions=[...root.querySelectorAll('button')].filter(b=>!gallery.contains(b));
+ const last=actions.find(b=>b.textContent.includes('View in Trip Management'))||actions[0];
+ if(!last)return;
+ gallery.style.display='none';
+ const base=last.getBoundingClientRect().bottom-root.getBoundingClientRect().top;
+ const budget=parseFloat(getComputedStyle(content).maxHeight)-base-12;
+ gallery.style.display='';
+ img.style.height='0px';
+ const overhead=gallery.getBoundingClientRect().height+16;
+ const height=Math.min(120,Math.floor(budget-overhead));
+ gallery.style.display=height>=48?'':'none';
+ img.style.height=Math.max(0,height)+'px';
+ img.style.maxHeight='120px';
+}
+function sizeMobilePopup(){
+ if(!mobileMedia.matches)return;
+ const h=map.getContainer().clientHeight;
+ map.getContainer().style.setProperty('--mobile-popup-height',Math.max(65,Math.min(420,h-100))+'px');
+ fitPopupPhoto();
+}
+map.on('popupopen',e=>{if(!mobileMedia.matches)return;sizeMobilePopup();requestAnimationFrame(()=>{if(map._popup===e.popup){fitPopupPhoto(e.popup);e.popup.update();}});});
+new ResizeObserver(sizeMobilePopup).observe(map.getContainer());
+sizeMobilePopup();
+
 const iosInstalled=()=> (navigator.standalone===true || matchMedia('(display-mode: standalone)').matches) && (/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 let viewportFrame=0;
 function syncMobileViewport(){cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(()=>{if(!mobileMedia.matches){document.documentElement.style.removeProperty('--nav-screen-height');return;}const root=document.documentElement;const installed=iosInstalled();root.classList.toggle('ios-installed',installed);if(installed){const landscape=matchMedia('(orientation: landscape)').matches;const screenHeight=landscape?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);const height=screenHeight;if(root.style.getPropertyValue('--installed-height')!==height+'px'){root.style.setProperty('--installed-height',height+'px');root.style.setProperty('--nav-screen-height',height+'px');if(!drag)setSheetMode(sheetMode);scheduleMapResize();}return;}root.style.removeProperty('--installed-height');const vv=window.visualViewport;const h=Math.round(vv&&Math.abs(vv.scale-1)<0.02?vv.height:window.innerHeight);if(h>0){document.documentElement.style.setProperty('--nav-screen-height',h+'px');if(!drag)setSheetMode(sheetMode);scheduleMapResize();}});}
@@ -3018,16 +3072,16 @@ async function importLibraryTrip(input){try{const file=input.files[0];if(!file)r
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline setup:',e));
 
 </script>
-<dialog id="accountDialog" aria-labelledby="accountTitle"><div class="trip-head"><h2 id="accountTitle">NAV 360 · Account</h2><button type="button" onclick="document.getElementById('accountDialog').close()" aria-label="Close">×</button></div><p>Optional account. Trips remain on this device in v10.0.</p><div id="accountGuest"><div class="trip-actions"><button type="button" onclick="accountMode('login')">Sign in</button><button type="button" onclick="accountMode('signup')">Create account</button></div><form id="accountForm"><h3 id="accountFormTitle">Sign in</h3><label id="accountNameLabel" hidden>Display name (optional)<input id="accountName" maxlength="60" autocomplete="nickname"></label><label id="accountEmailLabel">Email<input id="accountEmail" type="email" autocomplete="email" required></label><label id="accountPasswordLabel">Password<input id="accountPassword" type="password" autocomplete="current-password" required minlength="8"></label><button class="account-primary" id="accountSubmit" type="submit">Sign in</button><button id="accountForgot" type="button" onclick="accountMode('reset')">Forgot password?</button></form></div><div id="accountSigned" hidden><div class="profile-row"><img id="profileAvatar" alt="Profile picture" hidden><span id="profileInitial" aria-hidden="true">?</span><div><strong id="profileName"></strong><p id="accountEmailDisplay"></p></div></div><div class="profile-actions"><label for="profileFile">Change profile picture</label><input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp"><button id="profileRemove" type="button">Remove picture</button></div><form id="accountNameEdit"><label>Display name<input id="accountNewName" maxlength="60" autocomplete="nickname"></label><button type="submit">Save display name</button></form><button type="button" onclick="accountMode('change')">Change password</button><button type="button" onclick="accountLogout()">Sign out</button></div><p id="accountMessage" role="status" aria-live="polite"></p><button type="button" onclick="document.getElementById('accountDialog').close()">Return to map</button></dialog>
+<dialog id="accountDialog" aria-labelledby="accountTitle"><div class="trip-head"><h2 id="accountTitle">NAV 360 · Account</h2><button type="button" onclick="document.getElementById('accountDialog').close()" aria-label="Close">×</button></div><p>Your world. Your journey.</p><div id="accountGuest"><div class="trip-actions"><button type="button" onclick="accountMode('login')">Sign in</button><button type="button" onclick="accountMode('signup')">Create account</button></div><form id="accountForm"><h3 id="accountFormTitle">Sign in</h3><label id="accountNameLabel" hidden>Display name (optional)<input id="accountName" maxlength="60" autocomplete="nickname"></label><label id="accountEmailLabel">Email<input id="accountEmail" type="email" autocomplete="email" required></label><label id="accountPasswordLabel">Password<input id="accountPassword" type="password" autocomplete="current-password" required minlength="8"></label><button class="account-primary" id="accountSubmit" type="submit">Sign in</button><button id="accountForgot" type="button" onclick="accountMode('reset')">Forgot password?</button></form></div><div id="accountSigned" hidden><div class="traveller-hero"><svg viewBox="0 0 320 60" aria-hidden="true"><path d="M0 48 Q80 -25 155 32 T320 12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7"/><circle cx="155" cy="32" r="5" fill="currentColor"/><circle cx="310" cy="16" r="5" fill="currentColor"/></svg><div class="traveller-avatar"><img id="profileAvatar" alt="Profile picture" hidden><span id="profileInitial" aria-hidden="true">?</span></div><small>NAV 360 TRAVELLER</small><strong id="profileName"></strong><p id="accountEmailDisplay"></p><button type="button" id="editProfileToggle" aria-expanded="false" aria-controls="profileEditor">✎ Edit profile</button></div><div class="traveller-stats"><div><strong id="profileTripCount">0</strong><small>Trips</small></div><div><strong id="profilePlaceCount">0</strong><small>Places</small></div><div><strong id="profileVisitedCount">0</strong><small>Visited</small></div></div><div id="profileEditor" hidden><div class="profile-actions"><button type="button" onclick="document.getElementById('profileFile').click()">Change profile picture</button><input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><button id="profileRemove" type="button">Remove picture</button></div><form id="accountNameEdit"><label>Display name<input id="accountNewName" maxlength="60" autocomplete="nickname"></label><button class="account-primary" type="submit">Save display name</button></form></div><div class="traveller-menu"><button type="button" onclick="accountMode('change')"><span>♙ Password &amp; security</span><span>›</span></button><button type="button" onclick="document.getElementById('accountDialog').close();openTrips()"><span>▤ My trips</span><span>›</span></button><div class="traveller-cloud"><span>☁ Cloud synchronisation</span><small>Coming soon · trips stored locally</small></div><button type="button" class="traveller-signout" onclick="accountLogout()">Sign out</button></div></div><p id="accountMessage" role="status" aria-live="polite"></p><button type="button" onclick="document.getElementById('accountDialog').close()">Return to map</button></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (()=>{
 const el=id=>document.getElementById(id);let client=null,user=null,mode='login',busy=false,recovery=false;
 const redirect='https://srzsmbcb74-art.github.io/NAV360/';
 const msg=t=>el('accountMessage').textContent=t;
-function render(){el('accountNameLabel').hidden=mode!=='signup';const editing=mode==='change';el('accountGuest').hidden=!!user&&!editing;el('accountSigned').hidden=!user||editing;el('accountSummary').textContent=user?'Signed in · trips local':'Guest · local trips';el('desktopAccount').textContent=user?(user.user_metadata?.display_name||'My account'):'Account';el('accountEmailDisplay').textContent=user?.email||'';const name=user?.user_metadata?.display_name||'My account';el('profileName').textContent=name;el('profileInitial').textContent=name.charAt(0).toUpperCase();const avatar=user?.user_metadata?.avatar_data;const valid=typeof avatar==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatar);el('profileAvatar').hidden=!valid;el('profileInitial').hidden=valid;if(valid)el('profileAvatar').src=avatar;else el('profileAvatar').removeAttribute('src');el('profileRemove').disabled=!valid||busy;el('profileFile').disabled=busy;el('accountEmailLabel').hidden=editing;el('accountEmail').required=!editing;el('accountPasswordLabel').hidden=mode==='reset';el('accountPassword').required=mode!=='reset';el('accountPassword').autocomplete=mode==='login'?'current-password':'new-password';el('accountForgot').hidden=mode!=='login';const title={login:'Sign in',signup:'Create account',reset:'Send reset email',change:'Save new password'}[mode];el('accountFormTitle').textContent=title;el('accountSubmit').textContent=title;el('accountSubmit').disabled=busy;}
+function render(){let total=0,seen=0;for(const t of tripLibrary){const c=readTripValue(t,'nav360CustomPlaces',[]),v=readTripValue(t,'pnwVisited',[]);total+=(t.base?136:0)+(Array.isArray(c)?c.length:0);seen+=Array.isArray(v)?new Set(v).size:0;}el('profileTripCount').textContent=tripLibrary.length;el('profilePlaceCount').textContent=total;el('profileVisitedCount').textContent=seen;el('accountNameLabel').hidden=mode!=='signup';const editing=mode==='change';el('accountGuest').hidden=!!user&&!editing;el('accountSigned').hidden=!user||editing;el('accountSummary').textContent=user?'Signed in · trips local':'Guest · local trips';el('desktopAccount').textContent=user?(user.user_metadata?.display_name||'My account'):'Account';el('accountEmailDisplay').textContent=user?.email||'';const name=user?.user_metadata?.display_name||'My account';el('profileName').textContent=name;el('profileInitial').textContent=name.charAt(0).toUpperCase();const avatar=user?.user_metadata?.avatar_data;const valid=typeof avatar==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatar);el('profileAvatar').hidden=!valid;el('profileInitial').hidden=valid;if(valid)el('profileAvatar').src=avatar;else el('profileAvatar').removeAttribute('src');el('profileRemove').disabled=!valid||busy;el('profileFile').disabled=busy;el('accountEmailLabel').hidden=editing;el('accountEmail').required=!editing;el('accountPasswordLabel').hidden=mode==='reset';el('accountPassword').required=mode!=='reset';el('accountPassword').autocomplete=mode==='login'?'current-password':'new-password';el('accountForgot').hidden=mode!=='login';const title={login:'Sign in',signup:'Create account',reset:'Send reset email',change:'Save new password'}[mode];el('accountFormTitle').textContent=title;el('accountSubmit').textContent=title;el('accountSubmit').disabled=busy;}
 window.accountMode=m=>{if(recovery&&m!=='change')return;mode=m;el('accountPassword').value='';msg('');render();};
-window.openAccount=()=>{if(!el('accountDialog').open)el('accountDialog').showModal();if(!client)msg('Account service unavailable. You can still use the map as a guest.');render();};
+el('editProfileToggle').onclick=()=>{const editor=el('profileEditor');editor.hidden=!editor.hidden;el('editProfileToggle').setAttribute('aria-expanded',String(!editor.hidden));};window.openAccount=()=>{el('profileEditor').hidden=true;el('editProfileToggle').setAttribute('aria-expanded','false');if(!el('accountDialog').open)el('accountDialog').showModal();if(!client)msg('Account service unavailable. You can still use the map as a guest.');render();};
 window.accountLogout=async()=>{if(!client||busy)return;try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;user=null;mode='login';recovery=false;render();msg('Signed out. Local trips are unchanged.');}catch(e){msg(e.message);}};
 el('accountForm').addEventListener('submit',async e=>{e.preventDefault();if(busy||!client)return;busy=true;render();msg('Please wait…');const email=el('accountEmail').value.trim(),password=el('accountPassword').value;try{let result;if(mode==='signup')result=await client.auth.signUp({email,password,options:{emailRedirectTo:redirect,data:{display_name:el('accountName').value.trim().slice(0,60)}}});else if(mode==='login')result=await client.auth.signInWithPassword({email,password});else if(mode==='reset')result=await client.auth.resetPasswordForEmail(email,{redirectTo:redirect});else result=await client.auth.updateUser({password});if(result.error)throw result.error;if(mode==='signup')msg('If registration is available, check your email for a confirmation link.');else if(mode==='reset')msg('If the account exists, check your email for a reset link.');else if(mode==='change'){recovery=false;mode='login';msg('Password updated.');}else msg('Signed in. Your trips are still local.');}catch(e){msg(e.message||'Authentication failed.');}finally{busy=false;el('accountPassword').value='';render();}});
 const welcome=el('welcomeDialog');let welcomed=false;try{welcomed=localStorage.getItem('nav360WelcomeSeenV2')==='1';}catch{}function finishWelcome(){welcomed=true;try{localStorage.setItem('nav360WelcomeSeenV2','1');}catch{}if(welcome.open)welcome.close();}function chooseWelcome(m){finishWelcome();window.accountMode(m);window.openAccount();}el('welcomeSignup').onclick=()=>chooseWelcome('signup');el('welcomeLogin').onclick=()=>chooseWelcome('login');el('welcomeGuest').onclick=finishWelcome;welcome.addEventListener('cancel',e=>{e.preventDefault();finishWelcome();});function maybeWelcome(){if(!welcomed&&!user&&!recovery&&!welcome.open&&!el('accountDialog').open)welcome.showModal();}el('accountNameEdit').addEventListener('submit',async e=>{e.preventDefault();if(!client||!user||busy)return;busy=true;try{const {data,error}=await client.auth.updateUser({data:{display_name:el('accountNewName').value.trim().slice(0,60)}});if(error)throw error;user=data.user;render();msg('Display name saved.');}catch(e){msg(e.message);}finally{busy=false;}});
