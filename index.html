@@ -560,6 +560,8 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
  .layout{overflow:visible!important}#mapContainer{overflow:hidden}#sidebar{height:var(--sheet-height,65%)!important;max-height:var(--sheet-max,100%)!important;transition:height .2s ease;z-index:2200}#sidebar.sheet-dragging{transition:none}#sheetGrip{display:flex;flex:0 0 24px;align-items:center;justify-content:center;width:100%;padding:0;border:0;border-radius:16px 16px 0 0;background:transparent;touch-action:none;cursor:ns-resize}#sheetGrip span{width:44px;height:5px;border-radius:8px;background:var(--muted);pointer-events:none}#sidebar.sheet-collapsed>:not(#sheetGrip):not(.sidebar-heading){display:none!important}.layout:has(.sheet-collapsed) .mobile-shade{display:none}.mobile-nav{position:relative} 
 }
 @media(prefers-reduced-motion:reduce){#sidebar{transition:none!important}}
+
+#tripDialog{color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:16px;width:min(560px,calc(100% - 24px));max-height:85dvh;padding:18px;overflow:auto}#tripDialog::backdrop{background:#0008}.trip-head,.trip-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.trip-head h2{flex:1;margin:0}.trip-card{border:1px solid var(--border);border-radius:12px;padding:12px;margin:12px 0}.trip-card h3{margin:0 0 6px;overflow-wrap:anywhere}.trip-card p{color:var(--muted);margin:0 0 10px}.trip-actions button{min-height:40px}#tripDialog input{max-width:100%;font-size:16px}#tripDialog button{white-space:normal}@media(max-width:950px) and (pointer:coarse),(max-width:800px){#desktopTrips{display:none}.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 </style>
 </head>
 
@@ -569,7 +571,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
  <div class="brand">
   <h1>NAV 360</h1>
  </div>
- <div class="header-right">
+ <div class="header-right"><button id="desktopTrips" onclick="openTrips()">My Trips</button>
   <button id="appearanceButton" onclick="toggleAppearance()">Light mode</button>
   <span id="headerGPS" class="gps-status">GPS OFF</span>
   <button onclick="openSettings()">⚙ Settings</button>
@@ -737,7 +739,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
  </div>
 </div>
 
-<nav class="mobile-nav" aria-label="Mobile navigation"><button onclick="mobileView('map')">▧<span>Map</span></button><button onclick="mobileView('places')">◎<span>Places</span></button><button onclick="mobileView('routes')">↝<span>Routes</span></button><button onclick="openSettings()">⚙<span>Settings</span></button></nav>
+<nav class="mobile-nav" aria-label="Mobile navigation"><button onclick="mobileView('map')">▧<span>Map</span></button><button onclick="mobileView('places')">◎<span>Places</span></button><button onclick="mobileView('routes')">↝<span>Routes</span></button><button onclick="openTrips()">▤<span>Trips</span></button><button onclick="openSettings()">⚙<span>Settings</span></button></nav>
 <!-- SETTINGS -->
 
 <div id="settingsOverlay" class="overlay"
@@ -831,6 +833,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 
+<dialog id="tripDialog"><div class="trip-head"><h2>My Trips</h2><button onclick="document.getElementById('tripDialog').close()" aria-label="Close">×</button></div><p>Plan your next adventure anywhere in the world.</p><div class="trip-actions"><button class="primary" onclick="newTrip()">＋ New trip</button><button onclick="document.getElementById('tripImport').click()">Import trip</button><input id="tripImport" type="file" accept=".json,application/json" hidden onchange="importLibraryTrip(this)"></div><div id="tripCards"></div><p>Trips are stored on this device. Export a backup before clearing browser data.</p></dialog>
 <script>
 
 // =====================================
@@ -987,12 +990,20 @@ const $=id=>document.getElementById(id);
 const colors={G:"#22c55e",Y:"#facc15",B:"#3b82f6",P:"#a855f7"};
 const emojis={G:"🟩",Y:"🟨",B:"🟦",P:"🟪"};
 
+const tripKeys=new Set(['pnwVisited','pnwNotes','pnwItinerary','nav360CustomPlaces']);
+const originalTrip={id:'pnw',name:'Pacific Northwest Road Trip',base:true};
+let tripLibrary, activeTripId;
+try{tripLibrary=JSON.parse(localStorage.getItem('nav360Trips'));activeTripId=localStorage.getItem('nav360ActiveTrip');}catch{}
+if(!Array.isArray(tripLibrary)||!tripLibrary.length)tripLibrary=[originalTrip];
+let activeTrip=tripLibrary.find(t=>t.id===activeTripId)||tripLibrary[0];
+function tripKey(key,id=activeTrip.id){return tripKeys.has(key)&&id!=='pnw'?'nav360Trip:'+id+':'+key:key;}
+if(!activeTrip.base)places.length=0;
 function loadData(key,fallback){
- try{return JSON.parse(localStorage.getItem(key))??fallback}
+ try{return JSON.parse(localStorage.getItem(tripKey(key)))??fallback}
  catch{return fallback}
 }
 function saveData(key,value){
- try{localStorage.setItem(key,JSON.stringify(value))}
+ try{localStorage.setItem(tripKey(key),JSON.stringify(value))}
  catch{console.warn("Local storage unavailable")}
 }
 let savedVisible=loadData("nav360SavedVisible",true);
@@ -1778,7 +1789,7 @@ function createPopup(p){
 function updateStats(){
  const total=places.length;
  const count=places.filter(p=>visited.has(p.id)).length;
- const progress=Math.round(count/total*100);
+ const progress=total?Math.round(count/total*100):0;
 
  $("totalStat").textContent=total;
  $("priorityStat").textContent=places.filter(p=>p.priority.includes("G")).length;
@@ -2706,6 +2717,7 @@ function showAll(){
  setFilter("all");
  switchTab("destinations");
 
+ if(!places.length){map.setView([20,0],2);return;}
  map.fitBounds(places.map(p=>[p.lat,p.lng]),{
   padding:[35,35]
  });
@@ -2758,8 +2770,8 @@ updateDrawerHandle();
 function exportTrip(){
  const trip={
   app:"NAV 360",
-  version:"8.2",
-  name:"Pacific Northwest Road Trip",
+  version:"9.0",
+  name:activeTrip.name,
   exportedAt:new Date().toISOString(),
 
   settings:{
@@ -2785,7 +2797,7 @@ function exportTrip(){
  const link=document.createElement("a");
 
  link.href=url;
- link.download="NAV360-Pacific-Northwest.json";
+ link.download="NAV360-"+activeTrip.name.replace(/[^a-z0-9]+/gi,"-")+".json";
  link.click();
 
  setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -2837,7 +2849,7 @@ function renderWorldResults(results,box){
  const lat=Number(r.lat),lng=Number(r.lon);if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
  const existing=places.find(p=>p.name.toLowerCase()===name.toLowerCase()&&Math.abs(p.lat-lat)<0.001&&Math.abs(p.lng-lng)<0.001);
  if(existing){showStatus("Already saved: "+existing.name);$("search").value="";setFilter("all");focusPlace(existing);return;}
- const p={id:Math.max(...places.map(p=>p.id))+1,name,priority:select.value,lat,lng,note:"",region:[a.state||a.region||a.city,a.country].filter(Boolean).join(", ")||"Custom destination"};
+ const p={id:Math.max(136,...places.map(p=>p.id))+1,name,priority:select.value,lat,lng,note:"",region:[a.state||a.region||a.city,a.country].filter(Boolean).join(", ")||"Custom destination"};
  places.push(p);customPlaces.push(p);saveData("nav360CustomPlaces",customPlaces);createDestinationMarker(p);
  for(const id of ["originDestination","routeDestination"]){const opt=element("option",p.id+". "+p.name+" "+getEmojis(p));opt.value=p.id;$(id).append(opt);}
  $("search").value="";box.hidden=true;worldSearchGeneration++;setFilter("all");refreshDestinationLabels();focusPlace(p);showStatus("Added: "+p.name);
@@ -2863,7 +2875,7 @@ updateGPSControls();
 changeMap(preferences.defaultMap);
 updateVisibilityButtons();
 render();
-westernUSA();
+if(places.length)showAll();else map.setView([20,0],2);
 
 const plannerPanel=$("navigation");
 const resizeHandle=element("div");
@@ -2908,6 +2920,18 @@ function endSheet(e){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=nu
 grip.addEventListener('pointerup',endSheet);grip.addEventListener('pointercancel',endSheet);grip.addEventListener('keydown',e=>{if(['Enter',' ','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();setSheetMode(e.key==='ArrowDown'?Math.max(0,sheetMode-1):e.key==='ArrowUp'?Math.min(2,sheetMode+1):(sheetMode+1)%3);}});
 window.addEventListener('resize',()=>{if(mobileMedia.matches)setSheetMode(sheetMode);else{sheet.classList.remove('sheet-collapsed');sheet.style.removeProperty('--sheet-height');sheet.style.removeProperty('--sheet-max');}});
 if(mobileMedia.matches)setSheetMode(1);
+
+
+function persistTrips(){localStorage.setItem('nav360Trips',JSON.stringify(tripLibrary));}
+function switchTrip(id){persistTrips();localStorage.setItem('nav360ActiveTrip',id);location.reload();}
+function tripId(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function readTripValue(t,k,f){try{return JSON.parse(localStorage.getItem(tripKey(k,t.id)))??f;}catch{return f;}}
+function writeTripValue(t,k,v){localStorage.setItem(tripKey(k,t.id),JSON.stringify(v));}
+function openTrips(){renderTrips();if(!$('tripDialog').open)$('tripDialog').showModal();}
+function renderTrips(){const box=$('tripCards');box.replaceChildren();for(const t of tripLibrary){const card=element('div',undefined,'trip-card');const count=(t.base?136:0)+readTripValue(t,'nav360CustomPlaces',[]).length;card.append(element('h3',t.name),element('p',count+' destinations'+(t.id===activeTrip.id?' · Active trip':'')));const actions=element('div',undefined,'trip-actions');actions.append(makeButton(t.id===activeTrip.id?'Current trip':'Open',()=>{if(t.id!==activeTrip.id)switchTrip(t.id);else $('tripDialog').close();},'primary'),makeButton('Rename',()=>{const name=prompt('Trip name',t.name)?.trim();if(name){t.name=name.slice(0,100);persistTrips();renderTrips();}}),makeButton('Duplicate',()=>{const copy={...t,id:tripId(),name:t.name+' (copy)'};for(const k of tripKeys)writeTripValue(copy,k,readTripValue(t,k,k==='pnwVisited'||k==='nav360CustomPlaces'?[]:{}));tripLibrary.push(copy);persistTrips();renderTrips();}),makeButton('Export',()=>exportLibraryTrip(t)),makeButton('Delete',()=>{if(t.id==='pnw'){alert('The original Pacific Northwest trip is protected.');return;}if(!confirm('Delete '+t.name+'? Export a backup first.'))return;tripLibrary=tripLibrary.filter(x=>x.id!==t.id);persistTrips();for(const k of tripKeys)localStorage.removeItem(tripKey(k,t.id));if(t.id===activeTrip.id)switchTrip(tripLibrary[0].id);else renderTrips();}));card.append(actions);box.append(card);}}
+function newTrip(){const name=prompt('Name your new road trip')?.trim();if(!name)return;const t={id:tripId(),name:name.slice(0,100),base:false};tripLibrary.push(t);switchTrip(t.id);}
+function exportLibraryTrip(t){const payload={format:'NAV360-trip-1',name:t.name,base:!!t.base,values:{}};for(const k of tripKeys)payload.values[k]=readTripValue(t,k,k==='pnwVisited'||k==='nav360CustomPlaces'?[]:{});const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=element('a');a.href=url;a.download='NAV360-'+t.name.replace(/[^a-z0-9]+/gi,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function importLibraryTrip(input){try{const file=input.files[0];if(!file)return;if(file.size>5000000)throw Error('File too large');const v=JSON.parse(await file.text());if(v.format!=='NAV360-trip-1'||typeof v.name!=='string'||!v.values)throw Error('Choose a Trip Library export');const t={id:tripId(),name:v.name.slice(0,100)||'Imported trip',base:v.base===true};const data=v.values;for(const k of tripKeys){const val=data[k];if(k==='nav360CustomPlaces'||k==='pnwVisited'){if(!Array.isArray(val))throw Error('Invalid trip data');}else if(!val||typeof val!=='object'||Array.isArray(val))throw Error('Invalid trip data');}for(const k of tripKeys)writeTripValue(t,k,data[k]);tripLibrary.push(t);persistTrips();renderTrips();}catch(e){alert('Import failed: '+e.message);}finally{input.value='';}}
 
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline setup:',e));
 
