@@ -580,7 +580,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
  html.ios-installed body{position:absolute!important;inset:0!important;width:100%!important;height:var(--installed-height,100lvh)!important;max-height:none!important;grid-template-rows:auto auto minmax(0,1fr) auto;}
  html.ios-installed body>.mobile-nav{position:relative;align-self:stretch;padding-bottom:calc(4px + env(safe-area-inset-bottom));}
  html.ios-installed body{overflow:hidden!important;overscroll-behavior:none;}
- html.ios-installed body>header{padding-top:10px;position:relative;z-index:10;background:var(--panel);}
+ html.ios-installed body>header{padding-top:28px;position:relative;z-index:10;background:var(--panel);}
  html.ios-installed body.full-map{padding:0!important;grid-template-rows:minmax(0,1fr);}
  html.ios-installed body.full-map>header,html.ios-installed body.full-map>.toolbar{display:none!important;}
  html.ios-installed body.full-map>.layout{grid-row:1;position:relative!important;overflow:hidden!important;}
@@ -594,7 +594,17 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
 
 .remove-saved-place{flex:none;width:30px;height:30px;padding:0;font-size:21px;line-height:1;color:var(--text);background:transparent;border:1px solid var(--border);border-radius:7px}.remove-saved-place:hover{color:#ef4444;border-color:#ef4444}
 </style>
-</head>
+<style>
+#accountDialog{color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:16px;width:min(420px,calc(100% - 32px));max-height:80dvh;overflow:auto;padding:20px}#accountDialog::backdrop{background:#0009}#accountDialog h2{margin:0}#accountDialog form{display:grid;gap:12px}#accountDialog label{display:grid;gap:5px}#accountDialog input{width:100%;font-size:16px;box-sizing:border-box}#accountDialog button{min-height:42px}#accountDialog .account-primary{background:var(--accent);color:var(--accentText,#071632);font-weight:700}#accountMessage{white-space:pre-wrap;overflow-wrap:anywhere}#accountEmailDisplay{overflow-wrap:anywhere}#accountDialog [hidden]{display:none!important}@media(max-width:950px) and (pointer:coarse),(max-width:800px){#desktopAccount{display:none}}
+</style><style>
+@media(max-width:950px) and (pointer:coarse),(max-width:800px){
+ #sheetGrip{flex:0 0 32px;min-height:32px;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;z-index:2;}
+ #sheetGrip span{width:48px;height:5px;}
+ #sidebar.sheet-dragging{transition:none!important;}
+ html.ios-installed body>header{padding-top:28px;padding-bottom:8px;}
+ html.ios-installed body>header .brand,html.ios-installed body>header .header-right{opacity:1;filter:none;}
+}
+</style></head>
 
 <body>
 
@@ -602,7 +612,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
  <div class="brand">
   <h1>NAV 360</h1>
  </div>
- <div class="header-right"><button id="desktopTrips" onclick="openTrips()">My Trips</button>
+ <div class="header-right"><button id="desktopAccount" onclick="openAccount()">Account</button><button id="desktopTrips" onclick="openTrips()">My Trips</button>
   <button id="appearanceButton" onclick="toggleAppearance()">Light mode</button>
   <span id="headerGPS" class="gps-status">GPS OFF</span>
   <button onclick="openSettings()">⚙ Settings</button>
@@ -781,7 +791,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
    <button onclick="closeSettings()">✕</button>
   </div>
 
-  <div class="section-title">Appearance</div>
+  <div class="section-title">Account</div><div class="settings-row"><span id="accountSummary">Guest · local trips</span><button onclick="openAccount()">Manage account</button></div><div class="section-title">Appearance</div>
   <div class="settings-row"><span>App appearance</span><select id="appearanceSelect" onchange="setAppearance(this.value)"><option value="theme">Original theme</option><option value="light">Light</option><option value="dark">Dark</option><option value="system">Follow system</option></select></div>
   <div id="themeOptions"></div>
 
@@ -2963,7 +2973,7 @@ map.on("zoomend",()=>{if(routeResult&&routeOptions.length)drawRoute(false);});
 function mobileView(view){
  if(document.body.classList.contains('full-map'))toggleFullMap(false);
  const closed=()=>$('sidebar').parentElement.classList.contains('drawer-closed');
- if(view==='routes'){if(!closed())expandMap();if(!plannerOpen)setPlanner(true);}
+ if(view==='routes'){if(plannerOpen){setPlanner(false);}else{if(!closed())expandMap();setPlanner(true);}}
  else {if(plannerOpen)setPlanner(false);if(view==='places')expandMap();if(view==='map'&&!closed())expandMap();}
  scheduleMapResize();
 }
@@ -2971,17 +2981,17 @@ const mobileMedia=matchMedia('(max-width:950px) and (pointer:coarse), (max-width
 if(mobileMedia.matches&&!$('sidebar').parentElement.classList.contains('drawer-closed'))expandMap();
 
 const sheet=$('sidebar'),grip=$('sheetGrip');let sheetMode=1,drag=null;
-function sheetSizes(){const bottom=sheet.parentElement.getBoundingClientRect().bottom;const top=document.body.getBoundingClientRect().top+parseFloat(getComputedStyle(document.body).paddingTop||0);const max=Math.max(90,bottom-top);return [86,Math.max(86,Math.round(sheet.parentElement.clientHeight*.65)),max];}
+function sheetSizes(){const bottom=sheet.parentElement.getBoundingClientRect().bottom;const top=document.body.getBoundingClientRect().top+parseFloat(getComputedStyle(document.body).paddingTop||0);const max=Math.max(86,bottom-top);return [86,Math.min(max,Math.max(86,Math.round(sheet.parentElement.clientHeight*.55))),max];}
 function setSheetMode(mode){sheetMode=mode;const sizes=sheetSizes();sheet.style.setProperty('--sheet-max',sizes[2]+'px');sheet.style.setProperty('--sheet-height',Math.min(sizes[mode],sizes[2])+'px');sheet.classList.toggle('sheet-collapsed',mode===0);}
-grip.addEventListener('pointerdown',e=>{if(!mobileMedia.matches||e.button!==0)return;drag={id:e.pointerId,y:e.clientY,h:sheet.getBoundingClientRect().height,moved:false};grip.setPointerCapture(e.pointerId);sheet.classList.add('sheet-dragging');});
+grip.addEventListener('pointerdown',e=>{if(!mobileMedia.matches||e.button!==0)return;e.preventDefault();drag={id:e.pointerId,y:e.clientY,h:sheet.getBoundingClientRect().height,moved:false};grip.setPointerCapture(e.pointerId);sheet.classList.add('sheet-dragging');});
 grip.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const delta=drag.y-e.clientY;if(Math.abs(delta)>6)drag.moved=true;if(!drag.moved)return;const sizes=sheetSizes();const h=Math.max(sizes[0],Math.min(sizes[2],drag.h+delta));sheet.style.setProperty('--sheet-max',sizes[2]+'px');sheet.style.setProperty('--sheet-height',h+'px');sheet.classList.toggle('sheet-collapsed',h<110);});
 function endSheet(e){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;sheet.classList.remove('sheet-dragging');if(e.type==='pointercancel'){setSheetMode(sheetMode);return;}if(!d.moved){setSheetMode((sheetMode+1)%3);return;}const h=sheet.getBoundingClientRect().height,sizes=sheetSizes();setSheetMode(sizes.reduce((best,v,i)=>Math.abs(v-h)<Math.abs(sizes[best]-h)?i:best,0));}
 grip.addEventListener('pointerup',endSheet);grip.addEventListener('pointercancel',endSheet);grip.addEventListener('keydown',e=>{if(['Enter',' ','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();setSheetMode(e.key==='ArrowDown'?Math.max(0,sheetMode-1):e.key==='ArrowUp'?Math.min(2,sheetMode+1):(sheetMode+1)%3);}});
-window.addEventListener('resize',()=>{if(mobileMedia.matches)setSheetMode(sheetMode);else{sheet.classList.remove('sheet-collapsed');sheet.style.removeProperty('--sheet-height');sheet.style.removeProperty('--sheet-max');}});
+window.addEventListener('resize',()=>{if(mobileMedia.matches){if(!drag)setSheetMode(sheetMode);}else{sheet.classList.remove('sheet-collapsed');sheet.style.removeProperty('--sheet-height');sheet.style.removeProperty('--sheet-max');}});
 if(mobileMedia.matches)setSheetMode(1);
 const iosInstalled=()=> (navigator.standalone===true || matchMedia('(display-mode: standalone)').matches) && (/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 let viewportFrame=0;
-function syncMobileViewport(){cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(()=>{if(!mobileMedia.matches){document.documentElement.style.removeProperty('--nav-screen-height');return;}const root=document.documentElement;const installed=iosInstalled();root.classList.toggle('ios-installed',installed);if(installed){const landscape=matchMedia('(orientation: landscape)').matches;const screenHeight=landscape?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);const height=screenHeight;if(root.style.getPropertyValue('--installed-height')!==height+'px'){root.style.setProperty('--installed-height',height+'px');root.style.setProperty('--nav-screen-height',height+'px');setSheetMode(sheetMode);scheduleMapResize();}return;}root.style.removeProperty('--installed-height');const vv=window.visualViewport;const h=Math.round(vv&&Math.abs(vv.scale-1)<0.02?vv.height:window.innerHeight);if(h>0){document.documentElement.style.setProperty('--nav-screen-height',h+'px');setSheetMode(sheetMode);scheduleMapResize();}});}
+function syncMobileViewport(){cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(()=>{if(!mobileMedia.matches){document.documentElement.style.removeProperty('--nav-screen-height');return;}const root=document.documentElement;const installed=iosInstalled();root.classList.toggle('ios-installed',installed);if(installed){const landscape=matchMedia('(orientation: landscape)').matches;const screenHeight=landscape?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);const height=screenHeight;if(root.style.getPropertyValue('--installed-height')!==height+'px'){root.style.setProperty('--installed-height',height+'px');root.style.setProperty('--nav-screen-height',height+'px');if(!drag)setSheetMode(sheetMode);scheduleMapResize();}return;}root.style.removeProperty('--installed-height');const vv=window.visualViewport;const h=Math.round(vv&&Math.abs(vv.scale-1)<0.02?vv.height:window.innerHeight);if(h>0){document.documentElement.style.setProperty('--nav-screen-height',h+'px');if(!drag)setSheetMode(sheetMode);scheduleMapResize();}});}
 window.addEventListener('resize',syncMobileViewport);window.visualViewport?.addEventListener('resize',syncMobileViewport);window.addEventListener('pageshow',syncMobileViewport);window.addEventListener('orientationchange',()=>{syncMobileViewport();setTimeout(syncMobileViewport,350);});document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMobileViewport();});syncMobileViewport();
 
 
@@ -2999,6 +3009,21 @@ async function importLibraryTrip(input){try{const file=input.files[0];if(!file)r
 
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline setup:',e));
 
+</script>
+<dialog id="accountDialog" aria-labelledby="accountTitle"><div class="trip-head"><h2 id="accountTitle">NAV 360 · Account</h2><button type="button" onclick="document.getElementById('accountDialog').close()" aria-label="Close">×</button></div><p>Optional account. Trips remain on this device in v10.0.</p><div id="accountGuest"><div class="trip-actions"><button type="button" onclick="accountMode('login')">Sign in</button><button type="button" onclick="accountMode('signup')">Create account</button></div><form id="accountForm"><h3 id="accountFormTitle">Sign in</h3><label id="accountEmailLabel">Email<input id="accountEmail" type="email" autocomplete="email" required></label><label id="accountPasswordLabel">Password<input id="accountPassword" type="password" autocomplete="current-password" required minlength="8"></label><button class="account-primary" id="accountSubmit" type="submit">Sign in</button><button id="accountForgot" type="button" onclick="accountMode('reset')">Forgot password?</button></form></div><div id="accountSigned" hidden><p id="accountEmailDisplay"></p><button type="button" onclick="accountMode('change')">Change password</button><button type="button" onclick="accountLogout()">Sign out</button></div><p id="accountMessage" role="status" aria-live="polite"></p><button type="button" onclick="document.getElementById('accountDialog').close()">Return to map</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);let client=null,user=null,mode='login',busy=false,recovery=false;
+const redirect='https://srzsmbcb74-art.github.io/NAV360/';
+const msg=t=>el('accountMessage').textContent=t;
+function render(){const editing=mode==='change';el('accountGuest').hidden=!!user&&!editing;el('accountSigned').hidden=!user||editing;el('accountSummary').textContent=user?'Signed in · trips local':'Guest · local trips';el('desktopAccount').textContent=user?'My account':'Account';el('accountEmailDisplay').textContent=user?.email||'';el('accountEmailLabel').hidden=editing;el('accountEmail').required=!editing;el('accountPasswordLabel').hidden=mode==='reset';el('accountPassword').required=mode!=='reset';el('accountPassword').autocomplete=mode==='login'?'current-password':'new-password';el('accountForgot').hidden=mode!=='login';const title={login:'Sign in',signup:'Create account',reset:'Send reset email',change:'Save new password'}[mode];el('accountFormTitle').textContent=title;el('accountSubmit').textContent=title;el('accountSubmit').disabled=busy;}
+window.accountMode=m=>{if(recovery&&m!=='change')return;mode=m;el('accountPassword').value='';msg('');render();};
+window.openAccount=()=>{if(!el('accountDialog').open)el('accountDialog').showModal();if(!client)msg('Account service unavailable. You can still use the map as a guest.');render();};
+window.accountLogout=async()=>{if(!client||busy)return;try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;user=null;mode='login';recovery=false;render();msg('Signed out. Local trips are unchanged.');}catch(e){msg(e.message);}};
+el('accountForm').addEventListener('submit',async e=>{e.preventDefault();if(busy||!client)return;busy=true;render();msg('Please wait…');const email=el('accountEmail').value.trim(),password=el('accountPassword').value;try{let result;if(mode==='signup')result=await client.auth.signUp({email,password,options:{emailRedirectTo:redirect}});else if(mode==='login')result=await client.auth.signInWithPassword({email,password});else if(mode==='reset')result=await client.auth.resetPasswordForEmail(email,{redirectTo:redirect});else result=await client.auth.updateUser({password});if(result.error)throw result.error;if(mode==='signup')msg('If registration is available, check your email for a confirmation link.');else if(mode==='reset')msg('If the account exists, check your email for a reset link.');else if(mode==='change'){recovery=false;mode='login';msg('Password updated.');}else msg('Signed in. Your trips are still local.');}catch(e){msg(e.message||'Authentication failed.');}finally{busy=false;el('accountPassword').value='';render();}});
+try{client=window.supabase.createClient('https://xkfpsgwvkttfpxndvwhq.supabase.co','sb_publishable_iPBBSTeDiU15e6RbKxENnQ_3FNbFRNH');client.auth.onAuthStateChange((event,session)=>{user=session?.user||null;if(event==='PASSWORD_RECOVERY'){recovery=true;mode='change';window.openAccount();msg('Choose a new password.');}render();});}catch(e){console.warn('Account setup unavailable',e);}render();
+})();
 </script>
 </body>
 </html>
