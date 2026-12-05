@@ -542,6 +542,17 @@ body>.toolbar{flex:none;flex-wrap:nowrap;overflow-x:auto;padding:5px 8px;gap:5px
 #navigation,#navigation:not(.open){top:8px;left:48px;right:8px;width:auto;max-height:calc(100% - 16px)}#navigation.open:not(.picking){left:8px;right:8px;top:8px;width:auto;height:auto;max-height:calc(100% - 16px)}#navigation.open:not(.picking) .planner-body{display:grid;grid-template-columns:1fr;gap:8px;align-content:start;overflow:auto;max-height:calc(100dvh - 220px)}#plannerResize{display:none!important}#navigation input,#navigation select{font-size:16px!important}#navigation button{min-height:42px}#navigation .nav-step{margin:0}#routeChoices{left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-height:45%;z-index:790}#navigation.open:not(.picking)~#routeChoices{display:none} .map-badge{display:none}.map-controls{bottom:28px;right:8px}.map-controls button{min-height:44px}#exitFullMap{width:44px;height:44px}.leaflet-popup-content{max-width: min(260px,65vw);overflow-wrap:anywhere}.leaflet-popup-content button{min-height:38px}
 .mobile-nav{display:grid;grid-template-columns:repeat(4,1fr);flex:none;background:var(--panel);border-top:1px solid var(--border);padding:4px 5px calc(4px + env(safe-area-inset-bottom));gap:4px}.mobile-nav button{min-height:48px;font-size:12px;padding:5px;display:grid;place-items:center;gap:2px}.mobile-nav svg{width:21px;height:21px}body.full-map .mobile-nav{display:none}body.full-map #mapContainer{position:fixed;inset:0;height:100dvh}body.full-map .map-controls{bottom:calc(28px + env(safe-area-inset-bottom))}.overlay{padding:8px}.settings-panel{max-width:100%;max-height:90dvh;overflow:auto}input,select,textarea{font-size:16px}
 }
+
+.mobile-close,.mobile-shade{display:none}
+@media(max-width:950px) and (pointer:coarse), (max-width:800px){
+html,body{width:100%;max-width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;padding-left:7px}.brand h1{font-size:18px;letter-spacing:1px}.brand .subtitle{display:none}.header-right{flex-wrap:nowrap;min-width:0}.header-right>button:last-child{display:none}#headerGPS{font-size:10px;white-space:nowrap}.stats{display:none!important}body>.toolbar{flex:0 0 auto;min-width:0;max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding:4px 6px;scrollbar-width:none}body>.toolbar button{flex:none;white-space:nowrap}
+.layout{flex:1 1 0!important;min-height:0!important;min-width:0;width:100%;height:auto!important;display:block;padding:0;overflow:hidden;position:relative}#mapContainer,.layout.drawer-closed #mapContainer{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0!important;min-width:0;border-radius:0}#drawerHandle{display:none!important}
+#sidebar{position:absolute;inset:auto 0 0;width:100%!important;height: min(85%,560px)!important;max-height:100%;min-height:0;display:flex;flex-direction:column;z-index:2200;overflow:hidden;border-radius:16px 16px 0 0;transition:none}.layout.drawer-closed #sidebar{display:none!important}.sidebar-heading{display:flex;align-items:center;justify-content:space-between;flex:none;padding:6px 12px}.mobile-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;font-size:26px;padding:0;flex:none}.tabs,.filters,#count{flex:none}.tabs,.filters{padding:4px 8px;gap:4px}.filters button{padding:6px 8px;min-height:36px}.filters{flex-wrap:wrap}#list,#itinerary{min-height:0;overflow:auto;overscroll-behavior:contain}#destinationSearchTools{flex:0 1 auto;min-height:0;overflow:auto;max-height:55%}#worldResults{max-height:30dvh}.mobile-shade{position:absolute;inset:0;background:#0004;border:0;border-radius:0;z-index:2150;display:block;width:100%;height:100%}.layout.drawer-closed .mobile-shade{display:none}
+.mobile-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:0 0 auto;min-width:0;z-index:3000;padding:4px 5px calc(4px + env(safe-area-inset-bottom));background:var(--panel);gap:4px}.mobile-nav button{min-width:0;min-height:44px;padding:3px;font-size:12px;display:grid;place-items:center}.mobile-nav button span{white-space:nowrap}
+#navigation.open:not(.picking){position:absolute;inset:6px 6px 6px!important;width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;display:flex;flex-direction:column;z-index:2050;overflow:hidden;transition:none}#navigation #plannerToggle{flex:none;min-height:44px}#navigation.open:not(.picking) .planner-body{flex:1;min-height:0;max-height:none!important;overflow:auto;overscroll-behavior:contain;grid-template-columns:minmax(0,1fr)!important;align-content:start}#navigation .planner-body>*{min-width:0;max-width:100%}#navigation input,#navigation select{max-width:100%;font-size:16px!important}#plannerResize{display:none!important}#routeChoices{max-height:45%;overflow:auto;min-width:0}#routeChoices button{white-space:normal} .overlay{position:fixed;inset:0;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);overflow:hidden}.settings-panel{width:100%;max-width:100%;max-height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}.settings-header{position:sticky;top:0;background:var(--panel);z-index:2}.settings-header button{min-width:44px;min-height:44px}.settings-row{flex-wrap:wrap}.settings-row select{max-width:100%}input,select,textarea{font-size:16px}body.full-map .mobile-nav{display:none}body.full-map #mapContainer{position:fixed;inset:0;height:100dvh!important}body.full-map .mobile-shade{display:none}
+}
+@media (min-width: 761px){header .brand{align-self:center;display:flex;align-items:center;min-height:40px}header .brand h1{margin:0;line-height:1.2}}
 </style>
 </head>
 
@@ -550,7 +561,6 @@ body>.toolbar{flex:none;flex-wrap:nowrap;overflow-x:auto;padding:5px 8px;gap:5px
 <header>
  <div class="brand">
   <h1>NAV 360</h1>
-  <div class="subtitle">GLOBAL TRAVEL & NAVIGATION</div>
  </div>
  <div class="header-right">
   <button id="appearanceButton" onclick="toggleAppearance()">Light mode</button>
@@ -599,9 +609,9 @@ body>.toolbar{flex:none;flex-wrap:nowrap;overflow-x:auto;padding:5px 8px;gap:5px
  
 </div>
 
-<div class="layout">
+<div class="layout"><button class="mobile-shade" type="button" onclick="mobileView('map')" aria-label="Close trip management"></button>
  <aside id="sidebar">
-  <div class="sidebar-heading">TRIP MANAGEMENT</div>
+  <div class="sidebar-heading">TRIP MANAGEMENT<button class="mobile-close" type="button" onclick="mobileView('map')" aria-label="Close trip management">×</button></div>
   <div class="tabs">
    <button id="destinationTab" class="active" onclick="switchTab('destinations')">Destinations</button>
    <button id="itineraryTab" onclick="switchTab('itinerary')">Itinerary</button>
@@ -2740,7 +2750,7 @@ updateDrawerHandle();
 function exportTrip(){
  const trip={
   app:"NAV 360",
-  version:"8.0",
+  version:"8.2",
   name:"Pacific Northwest Road Trip",
   exportedAt:new Date().toISOString(),
 
@@ -2875,10 +2885,10 @@ function mobileView(view){
  if(document.body.classList.contains('full-map'))toggleFullMap(false);
  const closed=()=>$('sidebar').parentElement.classList.contains('drawer-closed');
  if(view==='routes'){if(!closed())expandMap();if(!plannerOpen)setPlanner(true);}
- else {if(plannerOpen)setPlanner(false);if(view==='places'&&closed())expandMap();if(view==='map'&&!closed())expandMap();}
+ else {if(plannerOpen)setPlanner(false);if(view==='places')expandMap();if(view==='map'&&!closed())expandMap();}
  scheduleMapResize();
 }
-const mobileMedia=matchMedia('(max-width:800px)');
+const mobileMedia=matchMedia('(max-width:950px) and (pointer:coarse), (max-width:800px)');
 if(mobileMedia.matches&&!$('sidebar').parentElement.classList.contains('drawer-closed'))expandMap();
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline setup:',e));
 
