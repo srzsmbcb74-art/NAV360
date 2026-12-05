@@ -670,7 +670,26 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
 #navigation .toolbar{display:flex;justify-content:space-between;gap:8px;}
 #navigation .toolbar button{font-size:12px;}
 @media(max-width:700px){#navigation.open:not(.picking){inset:auto 6px 6px!important;max-height:85%!important;height:auto!important;width:auto!important;}#navigation.open .planner-body{padding:10px 12px 16px;gap:10px;}.mobile-nav button span{font-size:clamp(9px,2.5vw,12px);letter-spacing:-.25px;}}
-</style></head>
+
+/* v10.2.1: prevent flex shrinking and restore native details visibility */
+#navigation.open:not(.picking) .planner-body{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;min-height:0;gap:12px;}
+#navigation.open:not(.picking) .planner-body>*{flex:0 0 auto;min-width:0;max-width:100%;}
+#navigation .nav-step{display:block;min-width:0;overflow:visible;}
+#navigation details:not([open])>:not(summary){display:none!important;}
+#navigation [hidden]{display:none!important;}
+#navigation #stopPanel{display:block;width:100%;}
+#navigation #stopPanel>summary{display:block;background:transparent;border:0;text-align:left;color:var(--accent);padding:8px 0;margin:0;}
+#navigation #stopPanel[open]>:not(summary){margin-top:7px;max-width:100%;}
+#navigation #stopPanel button.full,#navigation #stopPanel select{width:100%;white-space:normal;}
+#navigation #customOrigin>div:first-of-type{display:flex;align-items:center;gap:6px;}
+#navigation #originInput,#navigation #stopSearch{width:0;min-width:0;flex:1 1 0;}
+#navigation #customOrigin button{flex:0 0 38px;padding:6px;min-height:40px;}
+#navigation .journey-destination>.field{display:grid;grid-template-columns:minmax(0,1fr) 38px;}
+#navigation .destination-select-row{min-width:0;margin:0;}
+#navigation .journey-destination:before{bottom:20px;}
+#navigation .route-cards button{min-width:0;white-space:normal;}
+#navigation #calculateButton{flex-shrink:0;}
+</style><style>#jMini{position:absolute;top:8px;right:8px;z-index:900;background:var(--panel);color:var(--accent);border:1px solid var(--border);border-radius:24px;padding:10px 15px;box-shadow:0 3px 12px #0004}#journeyDialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:20px;width:min(420px,calc(100% - 32px));box-sizing:border-box;max-height:85dvh;overflow:auto;padding:20px}#journeyDialog::backdrop{background:#0005}#journeyDialog [hidden]{display:none!important}.jrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.jstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.jstats div{padding:10px;border:1px solid var(--border);border-radius:10px}.jstats strong{display:block;font-size:19px}.jstats small,#jDates,#jStatus{color:var(--muted)}#journeyDialog button{min-height:44px;white-space:normal}#jHistory{display:grid;gap:6px}#jTime{font-size:30px;font-variant-numeric:tabular-nums}#jStart,#jFinish{background:var(--accent);color:var(--accentText);flex:1}</style></head>
 
 <body>
 <dialog id="welcomeDialog" aria-labelledby="welcomeTitle"><svg class="welcome-art" viewBox="0 0 280 200" aria-hidden="true"><g fill="#14294b" stroke="#34486a" stroke-width="1"><path d="M22 48L48 25L91 30L113 48L95 65L74 72L67 96L47 82L36 62Z"/><path d="M78 99L105 111L116 135L95 177L83 147Z"/><path d="M134 45L160 25L184 40L217 28L259 49L242 80L214 86L194 68L173 83L146 69Z"/><path d="M143 82L177 83L186 111L161 153L145 128L130 102Z"/><path d="M220 130L247 119L266 143L250 160L221 151Z"/></g><circle cx="140" cy="100" r="87" stroke="#34486a" stroke-dasharray="3 7" fill="none"/><path class="welcome-route" d="M48 62Q105 1 159 56T239 142" stroke="#ffca00" stroke-width="2" stroke-dasharray="5 5" fill="none"/><g class="welcome-dot" fill="#ffca00" stroke="#071632" stroke-width="2"><circle cx="48" cy="62" r="6"/><circle cx="159" cy="56" r="6"/><circle cx="239" cy="142" r="6"/></g></svg><h1 id="welcomeTitle">NAV 360</h1><h2>Your world. Your journey.</h2><p>Discover new destinations, explore scenic roads and create unforgettable road trips.</p><button class="welcome-primary" id="welcomeSignup">Create an account</button><button id="welcomeLogin">Sign in</button><button class="welcome-guest" id="welcomeGuest">Continue as guest →</button><p>Trips are stored on this device for now. Accounts are optional.</p></dialog>
@@ -758,7 +777,7 @@ header{min-width:0;flex:0 0 auto;padding:6px 10px;gap:6px}.brand{min-width:0;pad
 
  <button id="drawerHandle" type="button" onclick="expandMap()" aria-controls="sidebar" aria-expanded="true" title="Hide trip management" aria-label="Hide trip management">‹</button>
  <div id="mapContainer">
-  <div id="map"></div>
+  <div id="map"></div><button id="jMini" type="button">◷ Journey</button>
 
   <div id="navigation"><button id="plannerToggle" onclick="togglePlanner()" aria-expanded="false">⌕ &nbsp; Plan a route <span id="plannerArrow">⌄</span></button><div class="planner-body">
 
@@ -3028,7 +3047,7 @@ resizeHandle.title="Drag to resize route planner";
 resizeHandle.setAttribute("aria-hidden","true");
 resizeHandle.innerHTML='<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 16L16 5M10 16L16 10M15 16L16 15"/></svg>';
 plannerPanel.appendChild(resizeHandle);
-const savedPlannerSize=loadData("nav360PlannerSize",{});
+const savedPlannerSize=loadData("nav360PlannerSizeV1021",{});
 function applyPlannerSize(w,h){plannerPanel.style.setProperty("--planner-width",w+"px");plannerPanel.style.setProperty("--planner-height",h+"px");}
 if(Number.isFinite(savedPlannerSize.w)&&Number.isFinite(savedPlannerSize.h))applyPlannerSize(savedPlannerSize.w,savedPlannerSize.h);
 resizeHandle.addEventListener("pointerdown",e=>{
@@ -3037,7 +3056,7 @@ resizeHandle.addEventListener("pointerdown",e=>{
  const rect=plannerPanel.getBoundingClientRect(),x=e.clientX,y=e.clientY;
  plannerPanel.classList.add("resizing");
  const move=ev=>{const bounds=$("mapContainer").getBoundingClientRect();const maxW=Math.max(100,bounds.right-rect.left-12),maxH=Math.max(100,bounds.bottom-rect.top-12);applyPlannerSize(Math.min(maxW,Math.max(340,rect.width+ev.clientX-x)),Math.min(maxH,Math.max(180,rect.height+ev.clientY-y)));};
- const end=()=>{plannerPanel.classList.remove("resizing");resizeHandle.removeEventListener("pointermove",move);resizeHandle.removeEventListener("pointerup",end);resizeHandle.removeEventListener("pointercancel",end);saveData("nav360PlannerSize",{w:plannerPanel.offsetWidth,h:plannerPanel.offsetHeight});};
+ const end=()=>{plannerPanel.classList.remove("resizing");resizeHandle.removeEventListener("pointermove",move);resizeHandle.removeEventListener("pointerup",end);resizeHandle.removeEventListener("pointercancel",end);saveData("nav360PlannerSizeV1021",{w:plannerPanel.offsetWidth,h:plannerPanel.offsetHeight});};
  resizeHandle.addEventListener("pointermove",move);resizeHandle.addEventListener("pointerup",end);resizeHandle.addEventListener("pointercancel",end);
 });
 
@@ -3153,5 +3172,18 @@ const welcome=el('welcomeDialog');let welcomed=false;try{welcomed=localStorage.g
 try{client=window.supabase.createClient('https://xkfpsgwvkttfpxndvwhq.supabase.co','sb_publishable_iPBBSTeDiU15e6RbKxENnQ_3FNbFRNH');client.auth.onAuthStateChange((event,session)=>{user=session?.user||null;if(el('profileEditor').hidden)el('accountNewName').value=user?.user_metadata?.display_name||'';if(!user)closeEditor();if(user&&welcomed)finishWelcome();if(event==='INITIAL_SESSION')maybeWelcome();if(event==='PASSWORD_RECOVERY'){if(welcome.open)welcome.close();recovery=true;mode='change';window.openAccount();msg('Choose a new password.');}render();});}catch(e){console.warn('Account setup unavailable',e);maybeWelcome();}render();if(window.navWelcomePending){chooseWelcome(window.navWelcomePending);delete window.navWelcomePending;}else maybeWelcome();
 })();
 </script>
-</body>
+<dialog id="journeyDialog"><div class="jrow"><h2 id="jTitle">Your journey</h2><button id="jClose" aria-label="Minimise journey">⌄</button></div><div style="position:relative;text-align:center"><svg viewBox="0 0 300 110" style="width:100%;height:130px"><path d="M55 100A95 95 0 0 1 245 100" fill="none" stroke="var(--border)" stroke-width="5"/><path d="M55 100A95 95 0 0 1 216 32" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/></svg><div style="position:absolute;bottom:8px;left:0;right:0"><small>ELAPSED TIME</small><br><strong id="jTime">00:00:00</strong></div></div><div class="jstats"><div><small>Distance</small><strong id="jDistance"></strong></div><div><small>Destinations nearby</small><strong id="jVisited"></strong></div><div><small>Moving</small><strong id="jMoving"></strong></div><div><small>Stopped</small><strong id="jStopped"></strong></div><div><small>Unclassified time</small><strong id="jUnknown"></strong></div></div><p id="jDates"></p><p id="jStatus">GPS is optional; tracking requires permission. Background recording may stop on iPhone.</p><div class="jrow"><button id="jStart">Start journey</button><button id="jPause">Pause</button><button id="jFinish">Finish journey</button></div><div class="jrow"><button id="jExport">Export report</button><button id="jComplete">Mark trip completed</button></div><details><summary>Journey history</summary><div id="jHistory"></div></details></dialog><script>(()=>{
+const key='nav360Journey:'+activeTrip.id, historyKey=key+':history';
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+let s=read(key,null), history=read(historyKey,[]), watch=null, generation=0, last=null, layer=null;
+const d=$('journeyDialog'), el=id=>$(id), fmt=ms=>{let n=Math.max(0,Math.floor(ms/1000));return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')};
+function save(){try{localStorage.setItem(key,JSON.stringify(s));return true}catch{el('jStatus').textContent='Storage full: export your report before closing.';return false}}
+function elapsed(){return s?(s.end||Date.now())-s.start-(s.paused||0)-(s.pauseAt?(s.end||Date.now())-s.pauseAt:0):0}
+function draw(){if(layer)map.removeLayer(layer);layer=null;if(s?.segments?.some(a=>a.length>1))layer=L.polyline(s.segments,{color:getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),weight:5,interactive:false}).addTo(map)}
+function update(){const running=s&&!s.end;el('jTime').textContent=fmt(elapsed());el('jDistance').textContent=(s?.km||0).toFixed(1)+' km';el('jMoving').textContent=fmt(s?.moving||0);el('jStopped').textContent=fmt(s?.stopped||0);el('jVisited').textContent=String(s?.visits?.length||0);el('jUnknown').textContent=fmt(Math.max(0,elapsed()-(s?.moving||0)-(s?.stopped||0)));el('jStart').hidden=!!running;el('jPause').hidden=!running;el('jPause').textContent=s?.pauseAt?'Resume':'Pause';el('jFinish').hidden=!running;el('jExport').hidden=!s?.end;el('jComplete').hidden=!s?.end;el('jMini').textContent=running?'◉ '+fmt(elapsed())+' · '+(s.km||0).toFixed(1)+' km':'◷ Journey';el('jTitle').textContent=s?.end?'Journey complete':running?'Your journey':'Ready to explore?';el('jDates').textContent=s?new Date(s.start).toLocaleString()+(s.end?' → '+new Date(s.end).toLocaleString():''):'';el('jHistory').replaceChildren(...history.map((h,i)=>{const b=document.createElement('button');b.textContent=new Date(h.start).toLocaleString()+' · '+h.km.toFixed(1)+' km';b.onclick=()=>{if(s&&!s.end)return alert('Finish your active journey first.');s=structuredClone(h);save();draw();update();};return b}));}
+function stop(){generation++;if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;last=null;}
+function track(){stop();if(!navigator.geolocation){el('jStatus').textContent='GPS unavailable; timer still works.';return}const g=generation;s.segments.push([]);watch=navigator.geolocation.watchPosition(p=>{if(g!==generation||!s||s.end||s.pauseAt)return;const c=p.coords;if(c.accuracy>50)return;const a={lat:c.latitude,lng:c.longitude,t:p.timestamp};const seg=s.segments[s.segments.length-1];if(last){const dt=a.t-last.t,km=distanceBetween(last,a);if(dt>0&&dt<=30000&&km/dt*3600000<350){if(km>=.015){s.km+=km;s.moving+=dt;seg.push([a.lat,a.lng]);last=a;}else if(dt>=5000){s.stopped+=dt;last=a;}}else if(dt>30000){s.segments.push([[a.lat,a.lng]]);last=a;}}else{seg.push([a.lat,a.lng]);last=a;}for(const p of places){if(distanceBetween(a,p)<.15&&!s.visits.includes(p.name))s.visits.push(p.name)}el('jStatus').textContent='GPS recording · nearby destinations are estimates';save();draw();update();},e=>{el('jStatus').textContent='GPS unavailable: '+e.message+' — timer continues.'},{enableHighAccuracy:true,maximumAge:0,timeout:20000});}
+el('jMini').onclick=()=>{update();if(!d.open)d.showModal()};el('jClose').onclick=()=>d.close();el('jStart').onclick=()=>{if(!confirm('Start timer and record your location privately on this device?'))return;s={start:Date.now(),end:null,paused:0,pauseAt:null,km:0,moving:0,stopped:0,segments:[],visits:[]};save();track();update()};el('jPause').onclick=()=>{if(!s||s.end)return;if(s.pauseAt){s.paused+=Date.now()-s.pauseAt;s.pauseAt=null;track()}else{s.pauseAt=Date.now();stop();el('jStatus').textContent='Paused — GPS stopped'}save();update()};el('jFinish').onclick=()=>{if(!confirm('Finish and save this journey?'))return;stop();s.end=Date.now();history.unshift(structuredClone(s));try{localStorage.setItem(historyKey,JSON.stringify(history))}catch{alert('History storage full. Export the report now.')}save();el('jStatus').textContent='Journey finished';update()};el('jComplete').onclick=()=>{if(confirm('Mark this entire trip completed and check achievements?')){activeTrip.completed=true;persistTrips();window.refreshExplorer?.(true)}};el('jExport').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({trip:activeTrip.name,...s},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='NAV360-journey.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};if(s&&!s.end&&!s.pauseAt){s.pauseAt=Date.now();save();el('jStatus').textContent='Recovered journey. Resume to restart GPS.'}draw();update();setInterval(()=>{if(s&&!s.end)update()},1000);
+})();
+</script></body>
 </html>
