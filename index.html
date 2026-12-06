@@ -1886,7 +1886,8 @@ function placeGallery(p){
   function show(){const photo=photos[index];img.src=photo.info.thumburl;credit.href=photo.info.descriptionurl;status.textContent=(index+1)+" / "+photos.length+" · Wikimedia Commons";}
   controls.append(makeButton("‹",()=>{index=(index+photos.length-1)%photos.length;show();}),status,makeButton("›",()=>{index=(index+1)%photos.length;show();}));box.prepend(img,controls,credit);show();
   img.onerror=()=>{img.removeAttribute("src");img.alt="Photo unavailable";};
-  requestAnimationFrame(()=>{if(box.isConnected&&box.closest(".leaflet-popup-content")&&!mobileMedia.matches)map._popup?.update();});
+  requestAnimationFrame(()=>{const popup=map._popup;if(!box.isConnected||mobileMedia.matches||!popup?.getElement()?.contains(box))return; // Reflow only; update() rebuilds function-backed content and restarts the gallery.
+    popup._updateLayout();popup._updatePosition();popup._adjustPan();});
  });return box;
 }
 
