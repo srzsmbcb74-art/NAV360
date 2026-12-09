@@ -1,0 +1,3 @@
+
+(()=>{const p=$('navigation'),a=$('originInput'),b=$('endpointDestInput');const sync=()=>{const compact=p.classList.contains('planner-compact')&&matchMedia('(min-width:801px) and (pointer:fine)').matches;a.placeholder=compact?'Starting point…':'Search or choose destination';b.placeholder=compact?'Destination…':'Search or choose destination';};new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:['class']});window.addEventListener('resize',sync);sync();for(const [input,which] of [[a,'origin'],[b,'dest']])input.addEventListener('focus',()=>{if(p.classList.contains('planner-compact')&&matchMedia('(min-width:801px) and (pointer:fine)').matches){showEndpointSaved(which);}});})();
+
