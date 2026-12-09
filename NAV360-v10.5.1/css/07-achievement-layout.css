@@ -1,0 +1,24 @@
+/* Original style block id="nav360-v10423" */
+
+#accountDialog .new-achievement>svg{width:100%;max-width:none;aspect-ratio:360/150;height:auto;margin:0 auto 8px;display:block;border-radius:10px;background:var(--base);overflow:hidden}
+#accountDialog .new-achievement{display:grid;justify-items:center;gap:6px;padding:12px;min-width:0}
+#accountDialog .new-achievement .footprint-icon svg{width:23px;height:23px;background:none;color:var(--accent)}
+#accountDialog .traveller-hero>#explorerBanner.new-achievement-banner{width:100%;max-width:none;height:auto;aspect-ratio:360/150;mask-image:linear-gradient(to bottom,#000 5%,#000b 45%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 5%,#000b 45%,transparent 100%);}
+#journeyDialog{overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;overscroll-behavior:contain}
+#journeyDialog::-webkit-scrollbar{width:5px;height:0}#journeyDialog::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}#journeyDialog::-webkit-scrollbar-track,#journeyDialog::-webkit-scrollbar-corner{background:transparent}
+
+
+/* Original style block id="nav360-v10424" */
+
+@media (min-width:801px) and (pointer:fine), (min-width:951px) and (pointer:fine){
+ body:not(.full-map){height:100dvh;display:flex;flex-direction:column;overflow:hidden;}
+ body:not(.full-map)>header{flex:0 0 auto;padding-top:10px;padding-bottom:10px;}
+ body:not(.full-map)>.stats,body:not(.full-map)>.toolbar{flex:0 0 auto;}
+ body:not(.full-map)>.layout{box-sizing:border-box;flex:1 1 0;min-height:0;height:auto;padding-right:16px;padding-bottom:16px;}
+ body:not(.full-map) #mapContainer{min-height:0;}
+ body:not(.full-map) #sidebar{min-height:0;}
+}
+
+
+/* Original style block 41 */
+.personal-photo-gallery{display:grid;gap:5px;margin:10px 0}.personal-photo-gallery img{width:100%;height:auto;max-height:180px;object-fit:contain;border-radius:7px}.personal-photo-gallery p{margin:3px 0}.personal-photo-gallery button{width:100%}

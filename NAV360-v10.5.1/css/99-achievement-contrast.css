@@ -1,0 +1,25 @@
+/* v10.5.1: final achievement appearance overrides, loaded after legacy styles. */
+#accountDialog #explorerPanel button.explorer-choice {opacity:1!important;filter:none!important;}
+#accountDialog #explorerPanel button.explorer-choice:disabled {opacity:.55!important;filter:none!important;cursor:default;}
+#accountDialog #explorerPanel button.explorer-choice > svg,
+#accountDialog #explorerPanel button.explorer-choice > strong,
+#accountDialog #explorerPanel button.explorer-choice > small,
+#accountDialog #explorerPanel button.explorer-choice .footprint-icon,
+#accountDialog #explorerPanel button.explorer-choice .footprint-icon svg {opacity:1!important;filter:none!important;}
+#accountDialog .traveller-hero>#explorerBanner,
+#accountDialog .traveller-hero>#explorerBanner.new-achievement-banner {
+ opacity:1!important;filter:none!important;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 45%,#000b 65%,transparent 100%)!important;
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,#000b 65%,transparent 100%)!important;
+}
+html[style*="color-scheme: light"] #accountDialog {
+ --achievement-ink:color-mix(in srgb,var(--accent) 48%,#11253a 52%);
+ --achievement-paper:color-mix(in srgb,var(--accent) 16%,#fff 84%);
+}
+html[style*="color-scheme: light"] body #accountDialog #explorerPanel button.explorer-choice > svg,
+html[style*="color-scheme: light"] body #accountDialog .traveller-hero>#explorerBanner {
+ background:var(--achievement-paper)!important;color:var(--achievement-ink)!important;
+ border:0!important;box-shadow:none!important;
+}
+html[style*="color-scheme: light"] #accountDialog .passportLabel,
+html[style*="color-scheme: light"] #accountDialog .passportText small {color:var(--achievement-ink)!important;}

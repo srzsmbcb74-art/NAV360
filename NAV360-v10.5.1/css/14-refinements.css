@@ -1,0 +1,64 @@
+/* Original style block id="nav360-v10421" */
+
+html body .navWindowControl.navWindowControl{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;flex:0 0 36px!important;border-radius:7px!important;border:1px solid var(--control-ink)!important;background:transparent!important;padding:0!important;box-sizing:border-box!important;color:var(--control-ink)!important;display:inline-grid!important;place-items:center!important;}
+html body .navWindowControl.navWindowControl svg{width:18px!important;height:18px!important;stroke-width:2!important;}
+html body .navWindowControl:disabled{opacity:.4;cursor:default}
+#tripCloseButton,.celebrationClose,.finishX{position:absolute!important;top:var(--window-inset)!important;right:var(--window-inset)!important}
+#tripCloseButton,.celebrationClose{--control-ink:#fff}
+#clearDestinationSearch{position:absolute!important;right:4px!important;top:50%!important;transform:translateY(-50%)!important}.world-search-input #search{padding-right:44px!important;min-height:44px}
+#navigation #clearOriginButton,#navigation #clearDestinationButton{position:relative!important;align-self:center!important}
+#navigation .endpointSaved{color:var(--control-ink)!important}
+#navigation .endpointSaved svg path,.choiceArrow path,#plannerArrow path,.unifiedChevron path,.insightChevron path{stroke-width:3!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#journeyDialog .jCelebrateCheck svg{width:132px!important;height:70px!important}#journeyDialog .completionHero .jCelebrateCheck{height:70px!important;color:white!important}
+@media(min-width:801px) and (pointer:fine){
+#navigation.open:not(.picking){max-width:650px!important;height:min(var(--planner-height,620px),var(--planner-content-limit,10000px),calc(100% - var(--planner-top,12px) - 8px))!important;min-height:0!important}
+
+#navigation.planner-compact .journey-origin{grid-template-columns:minmax(0,1fr)!important}#navigation.planner-compact .journey-destination>.field{display:flex!important;align-items:center!important;gap:6px!important}#navigation.planner-compact .destination-select-row{flex:1;min-width:0}#navigation.planner-compact .planner-body{overflow:auto!important}
+#navigation .planner-edge.edge-se{width:19px;height:19px;background:linear-gradient(135deg,transparent 48%,white 48%,white 56%,transparent 56%,transparent 70%,white 70%,white 78%,transparent 78%)!important;}
+}
+
+
+/* Original style block id="nav360-v10422" */
+
+html body .navWindowControl.navWindowControl svg,html body .navWindowControl.navWindowControl svg path{stroke-width:3!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#journeyDialog .jWindow{display:flex!important;align-items:center!important;gap:8px!important;margin-left:auto!important}#journeyDialog>.jrow{align-items:center!important;justify-content:space-between!important}#journeyDialog>.jrow h2{margin:0!important}
+html body #jClose,html body #jDismiss,html body #navigation #clearOriginButton,html body #navigation #clearDestinationButton{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;border:1px solid var(--control-ink)!important;border-radius:7px!important;color:var(--control-ink)!important;background:transparent!important;display:inline-grid!important;place-items:center!important;padding:0!important}
+#sidebar .sidebar-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;position:relative!important;padding:var(--window-inset)!important;min-height:68px;box-sizing:border-box}#sidebar .sidebar-heading .mobile-close{position:static!important;margin-left:auto!important;transform:none!important;align-self:center!important}
+#journeyDialog .completionHero .jCelebrateCheck{height:auto!important;min-height:100px!important;width:100%!important;margin:0 auto!important}#journeyDialog .completionHero .jCelebrateCheck svg{width:min(230px,100%)!important;height:auto!important;display:block;margin:auto}#finishConfirm .finishBadge svg{width:38px!important;height:42px!important}
+#navigation #plannerArrow{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;flex:0 0 36px!important;border:1px solid var(--control-ink)!important;border-radius:7px!important;color:var(--control-ink)!important}#navigation #plannerToggle{align-items:center!important;min-height:48px!important}#navigation #plannerArrow svg{width:18px!important;height:18px!important;stroke-width:3!important}
+#navigation .endpointSaved svg path,#navigation #plannerArrow svg path{stroke-width:3!important}
+@media(min-width:801px) and (pointer:fine){
+#navigation.open:not(.picking){max-width:650px!important;min-height:0!important;height:min(var(--planner-height,620px),var(--planner-content-limit,10000px),calc(100% - var(--planner-top,12px) - 8px))!important;display:flex!important;flex-direction:column!important}
+#navigation.open:not(.picking) .planner-body{display:flex!important;flex-direction:column!important;flex:1 1 auto;min-height:0!important;overflow:auto!important;align-items:stretch!important;gap:8px!important;padding-bottom:18px!important}#navigation .planner-body>*{flex-shrink:0!important;min-width:0!important}
+#navigation.planner-compact:not(.picking) #plannerToggle{display:flex!important}#navigation.planner-compact .journey-origin,#navigation .journey-origin{display:grid!important;grid-template-columns:minmax(0,1fr) 78px!important;gap:6px!important}#navigation.planner-compact #mapOrigin{display:grid!important}#navigation.planner-compact .journey-destination>.field,#navigation .journey-destination>.field{display:grid!important;grid-template-columns:minmax(0,1fr) 36px 36px!important;gap:6px!important}#navigation.planner-compact .destination-map{display:grid!important}#navigation #mapOrigin button,#navigation .destination-map{min-width:36px!important;min-height:36px!important;flex-shrink:0!important}#navigation .route-chain h3{display:block!important}#navigation.planner-compact .planner-body{gap:4px!important;padding:8px 10px 18px!important}#navigation.planner-compact .route-chain{gap:4px!important}#navigation.planner-compact .route-style-card{padding:6px!important}#navigation .planner-edge.edge-se{background:none!important;clip-path:none!important;width:19px!important;height:19px!important}#navigation .planner-edge.edge-se:before,#navigation .planner-edge.edge-se:after{content:'';position:absolute;right:2px;bottom:2px;width:17px;height:1.5px;background:white;transform:rotate(-45deg);transform-origin:right center}#navigation .planner-edge.edge-se:after{width:9px;right:2px;bottom:2px;transform:translateY(-5px) rotate(-45deg)}
+}
+
+
+/* Original style block id="nav360-v10422-text" */
+
+/* Shared neutral control text; preserve selected fills, destructive actions and status colours. */
+.header-right button:not(.active):not(.primary), #headerGPS:not(.on), #journeyDialog #jExpand summary, #journeyDialog .jBackTrips, #updateLog .logBack, #navigation .route-node, #navigation .endpointSaved, #navigation .refIcon, #journeyDialog .refIcon, #journeyDialog .jHistoryThumb, #settingsOverlay .sigIcon {color:var(--control-ink)!important}
+#headerGPS{white-space:nowrap;flex:none} #headerGPS.on{color:#22c55e!important}
+#navigation #plannerToggle svg,#navigation .precisionSearch{color:var(--control-ink)!important}
+#journeyDialog #jReport .jstats>div>.refIcon,#journeyDialog #jReport .completionHero .jstats>div>.refIcon{color:var(--control-ink)!important}
+#journeyDialog .completionHero{--control-ink:#fff}
+
+
+/* Original style block id="compact-approved-final" */
+
+html body #accountDialog .trip-head>button.unifiedClose{box-sizing:border-box!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;aspect-ratio:1;border:1px solid var(--control-ink)!important;border-radius:7px!important;color:var(--control-ink)!important;background:transparent!important;padding:0!important;display:grid!important;place-items:center!important;margin-left:auto!important}
+#accountDialog .trip-head{display:flex;align-items:center;justify-content:space-between}#accountDialog .trip-head h2{margin:0}#accountDialog .trip-head>button svg{width:18px!important;height:18px!important;stroke-width:3!important}#accountDialog .trip-head>button svg path{stroke-width:3!important}
+@media(min-width:801px) and (pointer:fine){
+html body #navigation.open:not(.picking){height:min(var(--planner-natural-height,620px),calc(100% - var(--planner-top,12px) - 8px))!important;max-height:calc(100% - var(--planner-top,12px) - 8px)!important;}
+html body #navigation.open:not(.picking) .planner-body{flex:0 1 auto!important;scrollbar-gutter:auto!important;gap:8px!important;padding:10px 12px 18px!important}
+html body #navigation.planner-medium.open:not(.picking) .planner-body{font-size:12px;gap:6px!important;padding:8px 10px 16px!important}
+html body #navigation.planner-compact.open:not(.picking) .planner-body{font-size:11px;gap:4px!important;padding:4px 8px 14px!important}
+#navigation.planner-compact #plannerToggle{padding:8px!important;min-height:44px!important}#navigation.planner-compact .planner-title{font-size:12px!important}
+#navigation.planner-compact .route-chain{gap:4px!important}#navigation.planner-compact .journey-origin,#navigation.planner-compact .journey-destination{padding-left:0!important;padding-right:0!important;gap:4px!important}#navigation.planner-compact .route-node,#navigation.planner-compact .route-chain:before,#navigation.planner-compact .journey-destination:before,#navigation.planner-compact .journey-destination:after{display:none!important}
+#navigation.planner-compact .journey-origin{grid-template-columns:minmax(0,1fr) 76px!important}#navigation.planner-compact #mapOrigin{grid-template-columns:36px 36px!important;gap:4px!important}#navigation.planner-compact .journey-destination>.field:not(#stopPanel){grid-template-columns:minmax(0,1fr) 36px!important;gap:4px!important}#navigation.planner-compact #customOrigin>div:first-of-type,#navigation.planner-compact .destination-select-row{gap:4px!important}
+#navigation.planner-compact #originInput,#navigation.planner-compact #endpointDestInput{font-size:11px!important;height:36px!important;min-height:36px!important;padding-left:6px!important}#navigation.planner-compact h3{font-size:11px!important;margin:0 0 3px!important}#navigation.planner-compact #openStopPicker{min-height:24px!important;font-size:11px!important;color:var(--accent)!important}
+#navigation.planner-compact .route-cards{gap:4px!important}#navigation.planner-compact .route-cards button{min-height:32px!important;padding:5px!important;justify-content:center!important}#navigation.planner-compact .route-cards b{font-size:11px!important}#navigation.planner-compact .route-cards small,#navigation.planner-compact .route-cards button>svg,#navigation.planner-compact .journey-style>h3{display:none!important}#navigation.planner-compact .route-cards button.active{background:var(--accent)!important;color:var(--base)!important}
+#navigation.planner-compact .journey-style>.nav-more:not([open]){display:none!important}#navigation.planner-compact .route-preferences{display:block!important;font-size:11px!important;padding:4px 0!important}#navigation.planner-compact #calculateButton{min-height:32px!important;padding:5px!important;font-size:12px!important}#navigation.planner-compact .toolbar{padding:2px 0!important}#navigation.planner-compact .toolbar button{font-size:10px!important;padding:4px!important;min-height:24px!important}
+#navigation.planner-compact .planner-body:has(#routeResult[style*="display:none"])>.toolbar,#navigation.planner-compact .planner-body:has(#routeResult[style*="display: none"])>.toolbar{display:none!important}
+}
+
