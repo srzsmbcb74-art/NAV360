@@ -1,0 +1,21 @@
+/* Light-mode artwork treatment: original artwork, distinct ink/paper palette. */
+.nav-art-light{display:none}
+html[style*="color-scheme: light"] #accountDialog{
+ --achievement-ink:color-mix(in srgb,var(--accent) 48%,#11253a 52%);
+ --achievement-paper:color-mix(in srgb,var(--accent) 16%,#fff 84%);
+}
+html[style*="color-scheme: light"] #accountDialog .nav-art-dark{display:none}
+html[style*="color-scheme: light"] #accountDialog .nav-art-light{display:inline}
+html[style*="color-scheme: light"] #accountDialog #explorerPanel .explorer-choice:disabled{opacity:1;cursor:default}
+html[style*="color-scheme: light"] #accountDialog #explorerPanel .explorer-choice>svg{background:var(--achievement-paper)!important;color:var(--achievement-ink)!important;opacity:1;box-shadow:none;border:0}
+html[style*="color-scheme: light"] #accountDialog #explorerPanel .explorer-choice{color:var(--text);background:var(--panel);border-color:var(--border)}
+html[style*="color-scheme: light"] #accountDialog #explorerPanel .explorer-choice[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 10%,var(--panel));border-color:var(--achievement-ink)}
+html[style*="color-scheme: light"] #accountDialog #explorerPanel .explorer-choice strong{color:var(--text)}
+html[style*="color-scheme: light"] #accountDialog #explorerPanel .explorer-choice small{color:var(--muted);opacity:1}
+html[style*="color-scheme: light"] #accountDialog #explorerPanel .footprint-icon svg{color:var(--achievement-ink)!important;background:none!important;opacity:1}
+html[style*="color-scheme: light"] #accountDialog .traveller-hero>#explorerBanner{background:var(--achievement-paper)!important;color:var(--achievement-ink)!important;opacity:.95;mask-image:linear-gradient(to bottom,#000 0%,#000 22%,#0008 53%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 22%,#0008 53%,transparent 100%)}
+
+/* Preserve identical circular framing, without a second image ring. */
+#accountDialog #defaultAvatarChoices img,#accountDialog #profileAvatar.nav-default-avatar{filter:none!important;padding:0!important;background:none!important;box-shadow:none!important;}
+#accountDialog #defaultAvatarChoices img{border:2px solid var(--accent)!important;}
+#accountDialog #defaultAvatarChoices button::after{display:none!important;}

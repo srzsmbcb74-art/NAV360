@@ -1,0 +1,43 @@
+/* Original style block id="nav-final-mobile-startup" */
+
+#navStartup{position:fixed;inset:0;z-index:2147483647;background:#061727;overflow:hidden;transition:opacity .28s ease;pointer-events:auto}
+#navStartup[hidden]{display:none!important}#navStartup.leaving{opacity:0;pointer-events:none}
+#navStartup .splashArt{position:absolute;inset:0;background:#061727 url(../assets/startup/desktop.jpg) right center/cover no-repeat;--split:polygon(0 0,74% 0,47% 100%,0 100%);--edge:polygon(73.3% 0,74% 0,47% 100%,46.3% 100%)}
+#navStartup .splashPanel{position:absolute;inset:0;background:#061727;clip-path:var(--split);overflow:hidden}
+#navStartup .splashContours{position:absolute;inset:0;width:100%;height:100%;color:var(--accent,#ffca00)}
+#navStartup .splashAccent{position:absolute;inset:0;background:var(--accent,#ffca00);clip-path:var(--edge)}
+#navStartup .splashContent{position:absolute;left:8%;top:24%;width:43%;color:white;font-family:Arial,sans-serif;box-sizing:border-box}
+#navStartup .splashLogo{font-size:clamp(36px,6.4vw,112px);font-weight:800;line-height:1.12;white-space:nowrap;border-left:.23em solid var(--accent,#ffca00);padding-left:.22em;letter-spacing:-.025em}
+#navStartup .splashTag{font-size:clamp(12px,1.8vw,30px);margin-top:.45em;white-space:nowrap}
+#navStartup .splashIcons{display:flex;gap:12%;margin-top:7%;padding-left:4%;width:78%}#navStartup .splashIcons svg{width:20%;height:auto;fill:none;stroke:white;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#navStartup .splashLoading{position:absolute;left:10%;top:67%;width:28%;text-align:center;color:white;font:clamp(12px,1.5vw,25px)/1.5 Arial,sans-serif}
+#navStartup .splashTrack{height:clamp(10px,1.5vw,24px);border-radius:999px;background:#344355;overflow:hidden;margin-bottom:.5em}
+#navStartup .splashFill{height:100%;width:12%;border-radius:inherit;background:var(--accent,#ffca00);transition:width .08s linear}
+#navStartup .splashVersion{margin-top:.65em;font-size:.85em}
+@media(max-aspect-ratio:6/5){#navStartup .splashArt{background-image:url(../assets/startup/mobile.jpg);--split:polygon(0 0,100% 0,34% 100%,0 100%);--edge:polygon(98.5% 0,100% 0,34% 100%,32.5% 100%)}#navStartup .splashContent{left:8%;top:30%;width:78%}#navStartup .splashLogo{font-size:clamp(30px,11vw,85px)}#navStartup .splashTag{font-size:clamp(10px,3.55vw,24px)}#navStartup .splashIcons{width:65%;margin-top:12%}#navStartup .splashLoading{left:8%;top:60%;width:39%;font-size:clamp(11px,3.2vw,22px)}#navStartup .splashTrack{height:clamp(10px,3vw,20px)}}
+@media(prefers-reduced-motion:reduce){#navStartup,#navStartup .splashFill{transition:none}}
+@media(max-width:950px) and (pointer:coarse),(max-width:800px){
+html body:not(.full-map)>header{padding-top:18px!important}html.ios-installed body:not(.full-map)>header{padding-top:40px!important}
+html body #journeyDialog{box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important;min-width:0!important;padding:14px!important;margin:auto!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-x:none;touch-action:pan-y;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px)!important}
+html body #journeyDialog:has(.completionHero){padding:0!important}
+#journeyDialog *,#journeyDialog *::before,#journeyDialog *::after{box-sizing:border-box}
+#journeyDialog>*,#journeyDialog #jLivePanel,#journeyDialog #jHistoryPanel,#journeyDialog #jReport,#journeyDialog .bento,#journeyDialog .bTile,#journeyDialog .jrow,#journeyDialog .jTabs,#journeyDialog .jRoutePreview{min-width:0!important;max-width:100%!important}
+#journeyDialog .bento{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+#journeyDialog .bTile{padding:8px!important;overflow-wrap:anywhere}#journeyDialog .bTile strong{font-size:clamp(13px,4vw,20px)!important}#journeyDialog .bTimer strong{font-size:clamp(23px,7vw,34px)!important}#journeyDialog .timerHead{gap:4px;flex-wrap:wrap}#journeyDialog .timerHead #jState{font-size:10px}#journeyDialog .jTabs button{flex:1 1 0;min-width:0}#journeyDialog h2{font-size:clamp(18px,5vw,24px)!important;min-width:0;overflow-wrap:anywhere}#journeyDialog .jWindow{flex:none!important}#journeyDialog .bSplit>div{min-width:0}#journeyDialog .jRoutePreview svg{max-width:100%}#journeyDialog .jrow>button{min-width:0}#journeyDialog .jBarLabels{flex-wrap:wrap}#journeyDialog .bLast>div{min-width:0;overflow-wrap:anywhere}
+}
+
+
+
+/* Original style block 37 */
+#navigation #openStopPicker,#navigation #openStopPicker span{color:var(--accent)!important}
+
+/* Original style block id="nav-splash-final-layout" */
+
+#navStartup .splashArt{background-size:auto 140%;background-position:right center;--split:polygon(0 0,64% 0,36% 100%,0 100%);--edge:polygon(63.3% 0,64% 0,36% 100%,35.3% 100%)}
+#navStartup .splashContent{left:5%;width:40%;top:24%;text-align:center}
+#navStartup .splashLogo{display:inline-block;font-size:clamp(30px,5.2vw,100px)}
+#navStartup .splashIcons{margin:8% auto 0;padding:0;justify-content:center;gap:12%;width:78%}
+#navStartup .splashLoading{left:11%;width:28%;top:67%}
+#navStartup .splashContours{width:100%;height:100%}
+@media(max-aspect-ratio:6/5){#navStartup .splashArt{background-size:auto 125%;background-position:right center;--split:polygon(0 0,100% 0,32% 100%,0 100%);--edge:polygon(98.5% 0,100% 0,32% 100%,30.5% 100%)}#navStartup .splashContent{left:8%;top:30%;width:66%;text-align:left}#navStartup .splashLogo{font-size:clamp(28px,10.5vw,80px)}#navStartup .splashTag{font-size:clamp(10px,3.35vw,24px)}#navStartup .splashIcons{margin:12% 0 0;width:85%;justify-content:flex-start}#navStartup .splashLoading{left:8%;width:39%;top:60%}}
+

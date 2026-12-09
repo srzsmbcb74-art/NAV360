@@ -1,0 +1,10 @@
+/* v10.5.2: temporary artwork-free achievement and profile layout. */
+#accountDialog #explorerPanel .achievement-plain{display:grid;justify-items:center;text-align:center;gap:6px;padding:16px 12px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);opacity:1;cursor:default;min-width:0;}
+#accountDialog #explorerPanel .achievement-plain.achievement-locked{opacity:.55;}
+#accountDialog #explorerPanel .achievement-plain strong{font-size:18px;}
+#accountDialog #explorerPanel .achievement-plain .footprint-icon{display:grid;place-items:center;margin:0;}
+#accountDialog #explorerPanel .achievement-plain .footprint-icon svg{width:24px;height:24px;background:none;color:var(--accent);opacity:1;}
+#accountDialog #explorerPanel .achievement-plain small{color:var(--muted);}
+#accountDialog #explorerPanel .achievement-plain .footprint-tagline{font-style:italic;}
+#accountDialog .traveller-hero{background:var(--base)!important;}
+html[style*="color-scheme: light"] #accountDialog .passportLabel,html[style*="color-scheme: light"] #accountDialog .passportText small{color:color-mix(in srgb,var(--accent) 48%,#11253a 52%)!important;}

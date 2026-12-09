@@ -1,0 +1,41 @@
+/* Original style block 44 */
+
+#navigation #clearOriginButton,#navigation #clearDestinationButton{display:grid!important;place-items:center!important;padding:0!important;line-height:1!important;box-sizing:border-box!important}
+#navigation .endpointSaved{width:36px!important;height:38px!important;top:50%!important;transform:translateY(-50%)!important;padding:0!important}
+#navigation .endpointSaved svg{width:16px!important;height:16px!important}
+#navigation #originInput,#navigation #endpointDestInput{padding-right:38px!important}
+#jHistory .historyChevron{font-size:23px!important;line-height:1;display:grid;place-items:center;width:30px;align-self:stretch}
+#journeyDialog:has(.completionHero){width:min(540px,calc(100vw - 20px))!important;background:#0c1421!important;color:#f5f7ff!important}
+#journeyDialog:has(.completionHero) .jCelebrate{gap:10px}
+#journeyDialog .completionHero{padding:0 10px 12px!important}
+#journeyDialog .completionBanner{height:170px;background-image:linear-gradient(transparent 25%,#0c1421 100%),url(../assets/journey/completion.jpg);background-size:cover;background-position:center top;mask-image:none;margin:0 -10px -85px;border-radius:12px 12px 0 0}
+#journeyDialog .completionHero .jCelebrateCheck{border:0;width:auto;height:45px;font-size:34px;margin:0 auto;color:var(--accent)}
+#journeyDialog .completionHero h2{color:#fff;font-size:26px;margin:0}#journeyDialog .completionHero p{margin:0;color:#c5cfdf}#journeyDialog .completionHero h3{margin:6px 0 0}
+#journeyDialog .completionHero .jstats{gap:6px}#journeyDialog .completionHero .jstats>div{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:7px;padding:10px 5px!important;background:#152030!important;border:1px solid #344256;border-radius:10px;min-height:62px}#journeyDialog .completionHero .jstats svg{width:20px;height:20px;flex:none;color:var(--accent)}#journeyDialog .completionHero .jstats strong{font-size:14px}#journeyDialog .completionHero .jstats small{font-size:10px;color:#c5cfdf}#journeyDialog .completionElevation{background:#152030;border-color:#344256}#journeyDialog .completionActions button{font-size:13px}
+@media(max-width:420px){#journeyDialog .completionHero .jstats>div{flex-direction:column!important;gap:4px}#journeyDialog .completionHero h2{font-size:22px}}
+@media(min-width:801px) and (pointer:fine){
+#navigation.planner-compact:not(.picking) #plannerToggle{display:flex!important}
+#navigation.planner-compact:not(.picking) .planner-body{padding:4px 12px 10px!important;gap:0!important;scrollbar-gutter:auto!important;overflow:auto!important}
+#navigation.planner-compact .route-chain{gap:7px!important}
+#navigation.planner-compact .nav-step{padding-top:0!important;padding-bottom:0!important;margin:0!important}
+#navigation.planner-compact .field{margin:0!important}
+
+#navigation.planner-compact .route-node{top:8px!important}
+#navigation.planner-compact .route-chain:before{bottom:18px!important}
+#navigation.open:not(.picking) .edge-se{width:16px;height:16px;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--muted) 3px 4px,transparent 4px 6px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+#navigation.resizing .planner-body{transition:none!important}
+}
+
+
+/* Original style block id="nav360-final-resize" */
+
+html body #journeyDialog .jWindow > button#jClose,html body #journeyDialog .jWindow > button#jDismiss,html body #settingsOverlay .settings-header > button.unifiedClose{box-sizing:border-box!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;border:1px solid var(--control-ink)!important;border-radius:7px!important;background:transparent!important;color:var(--control-ink)!important;padding:0!important;margin:0!important;display:inline-grid!important;place-items:center!important;position:static!important;box-shadow:none!important;}
+html body #journeyDialog .jWindow > button svg,html body #settingsOverlay .settings-header > button.unifiedClose svg{width:18px!important;height:18px!important;margin:0!important;stroke:currentColor!important;stroke-width:3!important;}
+#journeyDialog .jWindow{display:flex!important;gap:6px!important;align-items:center!important;flex:none!important}#settingsOverlay .settings-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}#settingsOverlay .settings-header h2{flex:1;min-width:0}#journeyDialog .historyChevron{display:none!important}
+@media(min-width:801px) and (pointer:fine){
+html body #navigation.open:not(.picking){width:min(var(--planner-width,480px),650px,calc(100% - var(--planner-left,12px) - 8px))!important;height:auto!important;max-height:min(var(--planner-height,620px),calc(100% - var(--planner-top,12px) - 8px))!important;min-height:0!important;display:flex!important;flex-direction:column!important;transition:none!important;overflow:hidden!important;}
+html body #navigation.open:not(.picking) .planner-body{flex:0 1 auto!important;min-height:0!important;max-height:none!important;overflow:auto!important;align-content:start!important;padding:calc(14px * var(--planner-density,1)) calc(14px * var(--planner-density,1)) 22px!important;gap:calc(10px * var(--planner-density,1))!important;}
+#navigation .planner-body>*{flex-shrink:0!important}#navigation .route-chain{gap:calc(12px * var(--planner-density,1))!important}#navigation .route-style-card{padding:calc(12px * var(--planner-density,1))!important}#navigation .route-chain h3{font-size:calc(13px * var(--planner-density,1))!important}#navigation .journey-origin{grid-template-columns:minmax(0,1fr) 78px!important}#navigation .journey-destination>#stopPanel{display:block!important}#navigation .journey-destination>.field:not(#stopPanel){grid-template-columns:minmax(0,1fr) 36px 36px!important}#navigation .planner-edge.edge-se{touch-action:none!important;z-index:2100!important;width:22px!important;height:22px!important;background:none!important;clip-path:none!important;cursor:nwse-resize!important;}
+#navigation .planner-edge.edge-se:before,#navigation .planner-edge.edge-se:after{content:'';position:absolute;right:3px;bottom:3px;width:18px;height:2px;background:white;transform:rotate(-45deg);transform-origin:right center}#navigation .planner-edge.edge-se:after{width:10px;right:3px;bottom:3px;transform:rotate(-45deg)}#navigation .planner-edge.edge-se:before{right:7px;bottom:3px;}
+}
+

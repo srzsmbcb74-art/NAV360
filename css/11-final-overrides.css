@@ -1,0 +1,10 @@
+/* Original style block id="nav427-avatar-final" */
+
+:root{--avatar-filter:none}
+#accountDialog #defaultAvatarChoices img{box-sizing:border-box;width:64px;height:64px;border:2px solid var(--accent);padding:0;background:none;box-shadow:none;border-radius:50%;object-fit:cover;filter:none}
+#accountDialog #defaultAvatarChoices img,#accountDialog #profileAvatar.nav-default-avatar{filter:var(--avatar-filter)}
+#accountDialog #defaultAvatarChoices img{border:0;outline:none;clip-path:circle(50%);}
+#accountDialog #defaultAvatarChoices button{position:relative}
+#accountDialog #defaultAvatarChoices button::after{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:64px;height:64px;border:2px solid var(--accent);border-radius:50%;box-sizing:border-box;pointer-events:none}
+#accountDialog .traveller-avatar{border:2px solid var(--accent);box-shadow:none}
+

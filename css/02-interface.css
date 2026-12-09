@@ -1,0 +1,46 @@
+/* Original style block 2 */
+
+#accountDialog{color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:16px;width:min(420px,calc(100% - 32px));max-height:80dvh;overflow:auto;padding:20px}#accountDialog::backdrop{background:#0009}#accountDialog h2{margin:0}#accountDialog form{display:grid;gap:12px}#accountDialog label{display:grid;gap:5px}#accountDialog input{width:100%;font-size:16px;box-sizing:border-box}#accountDialog button{min-height:42px}#accountDialog .account-primary{background:var(--accent);color:var(--accentText,#071632);font-weight:700}#accountMessage{white-space:pre-wrap;overflow-wrap:anywhere}#accountEmailDisplay{overflow-wrap:anywhere}#accountDialog [hidden]{display:none!important}@media(max-width:950px) and (pointer:coarse),(max-width:800px){#desktopAccount{display:none}}
+
+
+/* Original style block 3 */
+
+@media(max-width:950px) and (pointer:coarse),(max-width:800px){
+ #sheetGrip{flex:0 0 32px;min-height:32px;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;z-index:2;}
+ #sheetGrip span{width:48px;height:5px;}
+ #sidebar.sheet-dragging{transition:none!important;}
+ html.ios-installed body>header{padding-top:28px;padding-bottom:8px;}
+ html.ios-installed body>header .brand,html.ios-installed body>header .header-right{opacity:1;filter:none;}
+}
+
+
+/* Original style block 4 */
+
+#welcomeDialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(760px,100%);max-width:100%;max-height:100%;overflow:auto;background:#071632;color:#fff;border:0;border-radius:20px;padding:clamp(20px,4vw,36px);text-align:center;font-family:inherit}#welcomeDialog::backdrop{background:#071632}#welcomeDialog .welcome-art{width:min(100%,480px);max-height:36vh;margin:auto;display:block}#welcomeDialog h1{color:#ffca00;font-size:28px;margin:12px 0}#welcomeDialog h2{font-size:21px;margin:8px 0}#welcomeDialog p{color:#a7b9d5;font-size:14px;line-height:1.5}#welcomeDialog button{display:block;width:100%;min-height:48px;margin:12px 0;border-radius:12px;border:1px solid #34486a;background:transparent;color:#fff;font-size:16px}#welcomeDialog .welcome-primary{background:#ffca00;color:#071632;font-weight:700;border:0}#welcomeDialog .welcome-guest{border:0;color:#a7b9d5}#welcomeDialog .welcome-route{animation:welcomeDash 12s linear infinite}#welcomeDialog .welcome-dot{animation:welcomePulse 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes welcomeDash{to{stroke-dashoffset:-100}}@keyframes welcomePulse{50%{opacity:.65;transform:scale(.85)}}@media(prefers-reduced-motion:reduce){#welcomeDialog *{animation:none!important}}@media(max-width:800px){#welcomeDialog{border-radius:0;padding-top:max(28px,calc(env(safe-area-inset-top) + 18px));padding-bottom:max(20px,env(safe-area-inset-bottom));}}#accountNameEdit{display:grid;gap:8px;margin:12px 0}#accountNameEdit input{min-height:40px}
+
+
+/* Original style block 5 */
+.profile-row{display:flex;align-items:center;gap:14px;margin:16px 0}.profile-row img,.profile-row #profileInitial{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0}.profile-row #profileInitial{background:#34486a;color:white;text-align:center;line-height:64px;font-size:26px}.profile-row p{margin:4px 0;overflow-wrap:anywhere}.profile-actions{display:grid;gap:8px}.profile-row [hidden]{display:none!important}
+
+/* Original style block 6 */
+#accountDialog{box-sizing:border-box;width:min(460px,calc(100% - 24px));max-height:85dvh;border-radius:22px}#accountDialog .traveller-hero{position:relative;text-align:center;padding:12px 12px 18px;display:grid;justify-items:center;gap:8px;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--base)}.traveller-hero svg{width:100%;height:60px;color:var(--accent);opacity:.8}.traveller-avatar{width:88px;height:88px;border:2px solid var(--accent);border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--panel)}.traveller-avatar img{width:100%;height:100%;object-fit:cover}.traveller-avatar span{font-size:36px;color:var(--accent)}#profileName{font-size:24px;overflow-wrap:anywhere;max-width:100%}#accountEmailDisplay{margin:0;font-size:13px;color:var(--muted)}.traveller-hero small,.traveller-stats small,.traveller-cloud small{color:var(--muted);font-size:12px}.traveller-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.traveller-stats div{display:grid;text-align:center;gap:5px;border:1px solid var(--border);border-radius:12px;padding:12px 4px}.traveller-stats strong{font-size:23px;color:var(--accent)}.traveller-menu{display:grid;gap:6px}.traveller-menu button{display:flex;justify-content:space-between;text-align:left;padding:12px}.traveller-cloud{display:grid;gap:4px;padding:12px;border-bottom:1px solid var(--border)}.traveller-menu .traveller-signout{color:#ef7777}#profileEditor{padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px}#profileEditor .profile-actions{display:grid;gap:8px;margin-bottom:12px}
+
+/* Original style block 7 */
+#explorerTripDialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:16px;width:min(420px,90vw);max-height:85dvh;overflow:auto;padding:20px}#explorerTripForm{display:grid;gap:12px}#explorerContinents{display:grid;grid-template-columns:1fr 1fr;gap:8px}#explorerTripForm input[type=checkbox]{width:auto}#explorerCategory{width:100%;padding:8px}#explorerPanel:not([hidden]){display:grid;gap:8px}.traveller-menu .explorer-choice{display:grid;gap:5px;width:100%;text-align:left}.explorer-choice svg{width:100%;height:65px;color:var(--accent);background:var(--base);border-radius:8px}.explorer-choice small{color:var(--muted)}.explorer-choice[aria-pressed=true]{border:2px solid var(--accent)}.explorer-choice:disabled{opacity:.65}
+
+/* Original style block id="settings-readability-v1011" */
+
+#settingsOverlay .settings-panel{font-size:16px;line-height:1.5}
+#settingsOverlay .settings-row{font-size:16px;line-height:1.45;padding:14px 0;gap:12px;flex-wrap:wrap}
+#settingsOverlay .settings-row>span{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
+#settingsOverlay .section-title{font-size:14px;letter-spacing:1px;font-weight:650;color:var(--text);margin:24px 0 12px}
+#settingsOverlay .notice{font-size:14px;line-height:1.6}
+#settingsOverlay button,#settingsOverlay select{font-size:16px;line-height:1.35;max-width:100%;min-height:44px}
+#settingsOverlay select{min-width:0;flex:0 1 auto}
+#settingsOverlay .theme-option{font-size:16px;line-height:1.5;padding:14px}
+#settingsOverlay input[type=checkbox]{width:20px;height:20px;flex:none}
+#accountDialog{font-size:16px;line-height:1.5}
+#accountDialog button,#accountDialog input,#accountDialog select{font-size:16px;line-height:1.4}
+#accountDialog label,#accountDialog .notice,#accountDialog small{font-size:14px;line-height:1.5}
+@media(max-width:600px){#settingsOverlay .settings-panel{padding:18px}#settingsOverlay .settings-row{gap:10px}#settingsOverlay .settings-row>span{flex-basis:120px}}
+
